@@ -1,0 +1,56 @@
+# Dépendances
+node_modules/
+
+# Builds et caches
+.next/
+out/
+dist/
+build/
+coverage/
+tests/.tmp/
+.cache/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# Code généré par Prisma (npm install le régénère)
+src/generated/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Bases de données et sauvegardes (données privées des voyageurs)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backups/
+*.bak
+*.dump
+*.sql.gz
+
+# Photo originale avec numéros de téléphone et portrait de tiers :
+# seule la version retouchée (public/images/site/) est publiée.
+public/images/photo_2026-12-16_00-55-40.jpg
+
+# Journaux et fichiers temporaires
+logs/
+*.log
+tmp/
+temp/
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Outils locaux
+.vscode/
+.idea/
+.claude/
+.vercel/
+graphify-out/

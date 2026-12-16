@@ -1,0 +1,451 @@
+// Conventions
+// - Montants : entiers en centimes d'euro (suffixe Cents). Exact sur SQLite comme sur PostgreSQL,
+//   alors que le type Decimal de SQLite est stocké en virgule flottante.
+// - Dates de séjour : texte "AAAA-MM-JJ", sans heure ni fuseau, date de départ exclusive.
+// - Instants (créations, synchronisations) : DateTime en UTC, affichés en Europe/Paris.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Role {
+  OWNER
+  MANAGER
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  REFUSED
+  EXPIRED
+}
+
+enum BookingOrigin {
+  WEBSITE
+  MANUAL
+}
+
+enum PaymentStatus {
+  UNPAID
+  PROCESSING
+  DEPOSIT_PAID
+  FAILED
+  REFUNDED
+}
+
+enum Season {
+  LOW
+  MID
+  HIGH
+}
+
+enum ExternalEventKind {
+  RESERVATION
+  UNAVAILABLE
+}
+
+enum SyncStatus {
+  SUCCESS
+  WARNING
+  ERROR
+}
+
+enum PreparationStatus {
+  TODO
+  IN_PROGRESS
+  READY
+}
+
+enum IssueStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+}
+
+enum EmailStatus {
+  SENT
+  NOT_SENT
+  FAILED
+}
+
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  name         String
+  passwordHash String
+  role         Role       @default(OWNER)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  sessions     Session[]
+  auditLogs    AuditLog[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+
+  @@index([resetAt])
+}
+
+model Guest {
+  id           String    @id @default(cuid())
+  firstName    String
+  lastName     String
+  email        String
+  phone        String
+  anonymizedAt DateTime?
+  createdAt    DateTime  @default(now())
+  bookings     Booking[]
+
+  @@index([email])
+}
+
+model Booking {
+  id             String        @id @default(cuid())
+  reference      String        @unique
+  idempotencyKey String?       @unique
+  status         BookingStatus @default(PENDING)
+  origin         BookingOrigin @default(WEBSITE)
+  paymentStatus  PaymentStatus @default(UNPAID)
+  arrival        String
+  departure      String
+  adults         Int
+  children       Int           @default(0)
+  guestId        String
+  guest          Guest         @relation(fields: [guestId], references: [id], onDelete: Restrict)
+  guestMessage   String?
+  internalNotes  String?
+  statusReason   String?
+  consentAt      DateTime?
+  /// Fin du verrou temporaire d'une demande en attente.
+  holdExpiresAt  DateTime?
+  confirmedAt    DateTime?
+  closedAt       DateTime?
+  isDemo         Boolean       @default(false)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  price     BookingPrice?
+  nights    OccupiedNight[]
+  payments  Payment[]
+  emails    EmailLog[]
+  logistics StayLogistics?
+
+  @@index([status, arrival])
+  @@index([arrival, departure])
+}
+
+/// Détail financier figé au moment de la demande.
+model BookingPrice {
+  id                 String  @id @default(cuid())
+  bookingId          String  @unique
+  booking            Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  nights             Int
+  accommodationCents Int
+  cleaningCents      Int
+  touristTaxCents    Int
+  totalCents         Int
+  depositPercent     Int
+  depositCents       Int
+  balanceCents       Int
+  /// Détail par saison : [{ label, nights, pricePerNightCents, totalCents }]
+  breakdown          Json
+  isDemoPricing      Boolean @default(false)
+}
+
+/// Une ligne par nuit occupée par une réservation directe ou un blocage.
+/// La clé primaire sur la date rend la double réservation impossible en base,
+/// y compris si deux demandes arrivent au même instant.
+model OccupiedNight {
+  night         String       @id
+  bookingId     String?
+  booking       Booking?     @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  blockedDateId String?
+  blockedDate   BlockedDate? @relation(fields: [blockedDateId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId])
+  @@index([blockedDateId])
+}
+
+model BlockedDate {
+  id        String          @id @default(cuid())
+  startDate String
+  /// Exclusive : premier jour de nouveau disponible.
+  endDate   String
+  reason    String?
+  isDemo    Boolean         @default(false)
+  createdAt DateTime        @default(now())
+  nights    OccupiedNight[]
+
+  @@index([startDate, endDate])
+}
+
+model SeasonalRate {
+  id                 String   @id @default(cuid())
+  label              String
+  season             Season
+  pricePerNightCents Int
+  minNights          Int      @default(1)
+  startDate          String
+  /// Inclusive : dernière nuit au tarif.
+  endDate            String
+  /// Si vrai, seuls le jour et le mois comptent : la période revient chaque année.
+  recurring          Boolean  @default(true)
+  isDemo             Boolean  @default(false)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([startDate, endDate])
+}
+
+model IcalSource {
+  id            String          @id @default(cuid())
+  name          String
+  platform      String          @default("AIRBNB")
+  /// URL privée, chiffrée (AES-256-GCM).
+  urlEncrypted  String?
+  active        Boolean         @default(true)
+  isDemo        Boolean         @default(false)
+  syncStartedAt DateTime?
+  lastSyncAt    DateTime?
+  lastSuccessAt DateTime?
+  lastStatus    SyncStatus?
+  lastMessage   String?
+  /// Nombre de lectures consécutives d'un calendrier vide (voir services/ical-sync).
+  emptyReads    Int             @default(0)
+  createdAt     DateTime        @default(now())
+  events        ExternalEvent[]
+  logs          SyncLog[]
+}
+
+model ExternalEvent {
+  id          String            @id @default(cuid())
+  sourceId    String
+  source      IcalSource        @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  externalKey String
+  kind        ExternalEventKind @default(RESERVATION)
+  summary     String?
+  startDate   String
+  endDate     String
+  isDemo      Boolean           @default(false)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@unique([sourceId, externalKey])
+  @@index([startDate, endDate])
+}
+
+model IcalFeed {
+  id             String    @id @default(cuid())
+  name           String
+  /// Les événements de cette plateforme ne lui sont pas renvoyés.
+  targetPlatform String    @default("AIRBNB")
+  /// Le jeton de l'URL est dérivé de cette valeur et de ICAL_FEED_SECRET.
+  nonce          String    @unique
+  active         Boolean   @default(true)
+  lastReadAt     DateTime?
+  createdAt      DateTime  @default(now())
+  rotatedAt      DateTime?
+}
+
+model SyncLog {
+  id         String     @id @default(cuid())
+  sourceId   String
+  source     IcalSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  status     SyncStatus
+  trigger    String
+  created    Int        @default(0)
+  updated    Int        @default(0)
+  removed    Int        @default(0)
+  conflicts  Int        @default(0)
+  message    String?
+  durationMs Int
+  createdAt  DateTime   @default(now())
+
+  @@index([sourceId, createdAt])
+}
+
+/// Ligne unique (id = "default").
+model PropertySettings {
+  id                       String   @id @default("default")
+  contactEmail             String?
+  contactPhone             String?
+  ownerEmail               String?
+  maxGuests                Int      @default(6)
+  checkInTime              String   @default("16:00")
+  checkOutTime             String   @default("10:00")
+  cleaningFeeCents         Int      @default(0)
+  cleaningMandatory        Boolean  @default(false)
+  touristTaxPerAdultCents  Int      @default(0)
+  depositPercent           Int      @default(30)
+  minNights                Int      @default(2)
+  bookingHorizonMonths     Int      @default(18)
+  holdHours                Int      @default(48)
+  syncIntervalMinutes      Int      @default(60)
+  /// Tant que vrai, le site public signale des tarifs fictifs.
+  demoPricing              Boolean  @default(true)
+  retentionMonths          Int      @default(36)
+  // Mentions légales
+  legalName                String?
+  legalAddress             String?
+  legalRegistration        String?
+  hostingProvider          String?
+  mediatorInfo             String?
+  cancellationPolicy       String?
+  // Fiche d'accueil : jamais exposée publiquement
+  welcomeAddress           String?
+  welcomeArrival           String?
+  welcomeRules             String?
+  welcomeDeparture         String?
+  welcomeContacts          String?
+  wifiName                 String?
+  wifiPasswordEncrypted    String?
+  keyBoxCodeEncrypted      String?
+  /// Nombre de jours avant l'arrivée où la fiche devient visible du voyageur.
+  welcomeVisibleDaysBefore Int      @default(3)
+  updatedAt                DateTime @updatedAt
+}
+
+model Payment {
+  id              String        @id @default(cuid())
+  bookingId       String
+  booking         Booking       @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  stripeSessionId String?       @unique
+  stripePaymentId String?       @unique
+  amountCents     Int
+  refundedCents   Int           @default(0)
+  status          PaymentStatus @default(PROCESSING)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([bookingId])
+}
+
+/// Événements Stripe déjà traités : Stripe peut livrer deux fois le même.
+model StripeEvent {
+  id          String   @id
+  type        String
+  processedAt DateTime @default(now())
+}
+
+model EmailLog {
+  id        String      @id @default(cuid())
+  bookingId String?
+  booking   Booking?    @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  recipient String
+  subject   String
+  body      String
+  status    EmailStatus
+  error     String?
+  createdAt DateTime    @default(now())
+
+  @@index([createdAt])
+}
+
+model ContactMessage {
+  id        String    @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([createdAt])
+}
+
+// ── Logistique ──────────────────────────────────────────────
+
+model StayLogistics {
+  id            String            @id @default(cuid())
+  bookingId     String            @unique
+  booking       Booking           @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  arrivalTime   String?
+  departureTime String?
+  preparation   PreparationStatus @default(TODO)
+  instructions  String?
+  tasks         CleaningTask[]
+  inspections   Inspection[]
+}
+
+/// Sans séjour : modèle de la checklist. Avec séjour : tâche à cocher.
+model CleaningTask {
+  id          String         @id @default(cuid())
+  label       String
+  position    Int            @default(0)
+  logisticsId String?
+  logistics   StayLogistics? @relation(fields: [logisticsId], references: [id], onDelete: Cascade)
+  doneAt      DateTime?
+  isDemo      Boolean        @default(false)
+
+  @@index([logisticsId, position])
+}
+
+model LinenInventory {
+  id        String   @id @default(cuid())
+  label     String   @unique
+  quantity  Int      @default(0)
+  /// En dessous de ce seuil, l'article est signalé à renouveler.
+  minimum   Int      @default(0)
+  isDemo    Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+}
+
+model Inspection {
+  id           String         @id @default(cuid())
+  logisticsId  String?
+  logistics    StayLogistics? @relation(fields: [logisticsId], references: [id], onDelete: SetNull)
+  inspectedOn  String
+  equipmentOk  Boolean        @default(true)
+  observations String?
+  /// Réservé aux futures photos : liste de chemins.
+  photos       Json?
+  createdAt    DateTime       @default(now())
+
+  @@index([inspectedOn])
+}
+
+model MaintenanceIssue {
+  id          String      @id @default(cuid())
+  title       String
+  description String?
+  status      IssueStatus @default(OPEN)
+  isDemo      Boolean     @default(false)
+  createdAt   DateTime    @default(now())
+  resolvedAt  DateTime?
+
+  @@index([status])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String
+  entity    String
+  entityId  String?
+  /// Ne jamais y écrire de secret ni de coordonnées de voyageur.
+  details   Json?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([entity, entityId])
+}
