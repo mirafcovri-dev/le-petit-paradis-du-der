@@ -2,6 +2,7 @@
 
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { createContext, use, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type TouchEvent } from "react";
+import { useReveal } from "@/components/ui/reveal";
 import { SmartImage } from "@/components/ui/smart-image";
 import type { Photo } from "@/config/photos";
 
@@ -83,8 +84,9 @@ interface FigureProps {
 /** Photo entière, dans ses proportions d'origine, avec sa légende. Un clic l'agrandit. */
 export function PhotoFigure({ photo, sizes, className = "", priority = false, captionClassName = "" }: FigureProps) {
   const open = use(OpenPhoto);
+  const figure = useReveal<HTMLElement>("photo");
   return (
-    <figure className={className} style={{ "--ratio": photo.width / photo.height } as CSSProperties}>
+    <figure ref={figure} className={className} style={{ "--ratio": photo.width / photo.height } as CSSProperties}>
       <button type="button" onClick={() => open(photo)} aria-label={`Agrandir la photo : ${photo.caption}`} className="block w-full overflow-hidden rounded-photo bg-sand">
         <SmartImage photo={photo} sizes={sizes} className="h-auto w-full" priority={priority} />
       </button>

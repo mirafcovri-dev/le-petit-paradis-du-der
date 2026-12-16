@@ -17,11 +17,11 @@ export const MAP_AREA = { lat: 48.60513, lng: 4.71613, radiusMeters: 450 } as co
 
 export const NAV = [
   { href: "/", label: "Accueil" },
-  { href: "/#mobil-home", label: "Le mobil-home" },
+  { href: "/le-mobil-home", label: "Le mobil-home" },
   { href: "/galerie", label: "Photos" },
   { href: "/#disponibilites", label: "Dates et prix" },
   { href: "/lac-du-der", label: "Le Lac du Der" },
-  { href: "/#infos-pratiques", label: "Infos pratiques" },
-  { href: "/#a-propos", label: "À propos" },
+  { href: "/infos-pratiques", label: "Infos pratiques" },
+  { href: "/a-propos", label: "À propos" },
   { href: "/#contact", label: "Contact" },
 ] as const;

@@ -47,7 +47,7 @@ export default async function StayPage({ params, searchParams }: Props) {
       <p className="mt-4 text-lg leading-relaxed">{INTRO[status]}</p>
       {status === "PENDING" && booking.holdExpiresAt && <p className="mt-2 text-lg">Les dates vous sont gardées jusqu&apos;au <strong>{formatDateTime(booking.holdExpiresAt)}</strong>.</p>}
       {booking.statusReason && <p className="mt-4 rounded-xl bg-sand p-4 whitespace-pre-wrap">{booking.statusReason}</p>}
-      <p className="mt-4 rounded-xl bg-lake-soft p-4">
+      <p className="mt-4 rounded-xl bg-forest-soft p-4">
         {emailed ? `Un récapitulatif a été envoyé à ${booking.guest.email}.` : "Aucun e-mail n'a pu vous être envoyé. Gardez l'adresse de cette page : elle vous permet de suivre votre demande."}
       </p>
 

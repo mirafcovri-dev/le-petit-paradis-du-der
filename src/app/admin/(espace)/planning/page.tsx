@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Planning" };
 const KINDS: Record<PlanningKind | "free", { label: string; letter: string; className: string }> = {
   direct: { label: "Réservation directe", letter: "R", className: "bg-forest text-white" },
   pending: { label: "Demande en attente", letter: "D", className: "bg-amber-soft text-amber-ink ring-2 ring-inset ring-amber" },
-  airbnb: { label: "Airbnb", letter: "A", className: "bg-lake text-white" },
+  airbnb: { label: "Airbnb", letter: "A", className: "bg-oak text-white" },
   blocked: { label: "Bloqué", letter: "B", className: "bg-sand-deep text-ink" },
   free: { label: "Libre", letter: "", className: "border border-sand-deep bg-paper" },
 };

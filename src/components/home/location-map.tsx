@@ -36,11 +36,11 @@ export function LocationMap() {
   }, [state]);
 
   return (
-    <div className="relative isolate h-[19rem] overflow-hidden rounded-card border border-sand-deep bg-lake-soft sm:h-[25rem]">
+    <div className="relative isolate h-[19rem] overflow-hidden rounded-card border border-sand-deep bg-sand sm:h-[25rem]">
       <div ref={container} className="absolute inset-0" role="region" aria-label="Carte de la presqu'île de Larzicourt" />
       {state !== "ready" && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-lake-soft p-6 text-center">
-          <MapPin aria-hidden className="size-8 text-lake" />
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-tint p-6 text-center">
+          <MapPin aria-hidden className="size-8 text-accent" />
           <p className="max-w-sm">
             {state === "error" ? "La carte n'a pas pu être chargée." : "La carte vient d'OpenStreetMap, qui recevra votre adresse IP si vous l'affichez."}
           </p>

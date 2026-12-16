@@ -57,5 +57,5 @@ export const StatusBadge = ({ status }: { status: BookingStatus }) => (
 export const DemoBadge = () => <span className="rounded-full bg-amber-soft px-3 py-1 text-sm font-semibold whitespace-nowrap text-amber-ink">Démonstration</span>;
 
 export const Notice = ({ tone = "info", children }: { tone?: "info" | "warning" | "danger"; children: ReactNode }) => (
-  <div className={`rounded-xl px-4 py-3.5 ${{ info: "bg-lake-soft", warning: "bg-amber-soft text-amber-ink", danger: "bg-danger-soft text-danger" }[tone]}`}>{children}</div>
+  <div className={`rounded-xl px-4 py-3.5 ${{ info: "bg-forest-soft", warning: "bg-amber-soft text-amber-ink", danger: "bg-danger-soft text-danger" }[tone]}`}>{children}</div>
 );

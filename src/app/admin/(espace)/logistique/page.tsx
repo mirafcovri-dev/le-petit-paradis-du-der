@@ -13,7 +13,7 @@ import { getSettings } from "@/services/settings";
 export const metadata: Metadata = { title: "Logistique" };
 
 const PREPARATION = { TODO: "À préparer", IN_PROGRESS: "En préparation", READY: "Prêt" };
-const PREPARATION_STYLE = { TODO: "bg-amber-soft text-amber-ink", IN_PROGRESS: "bg-lake-soft", READY: "bg-forest-soft text-forest" };
+const PREPARATION_STYLE = { TODO: "bg-amber-soft text-amber-ink", IN_PROGRESS: "bg-wood-soft text-oak", READY: "bg-forest-soft text-forest" };
 const stock = { type: "number", inputMode: "numeric", min: 0, max: 999, required: true } as const;
 
 export default async function LogisticsPage() {

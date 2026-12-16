@@ -1,41 +1,46 @@
 @import "tailwindcss";
 
 /*
- * Palette de la maison. Les cinq couleurs de base sont celles choisies par les propriétaires,
- * les autres en sont dérivées (textes lisibles, fonds doux, états). Aucune couleur ailleurs.
+ * Palette de la maison : lin, sable, bois, terre cuite et vert de la forêt. Aucune couleur ailleurs,
+ * sauf celles des dessins, réunies en haut de components/illustrations/scenes.tsx.
+ * Chaque page garde ces couleurs et ne change que les quatre teintes d'« ambiance » (voir plus bas).
  */
 @theme {
-  /* Couleurs de base */
-  --color-linen: #faf8f5; /* blanc cassé : fond principal */
-  --color-sand: #f2ece1; /* bois clair : sections secondaires */
-  --color-forest: #1e3f32; /* pinède : titres, boutons */
-  --color-lake: #2b5b6c; /* lac : environnement, liens secondaires */
-  --color-wood: #b87d4b; /* bois miel : filets et détails, jamais de petit texte */
-  /* Dérivées */
-  --color-paper: #fffefc;
-  --color-sand-deep: #ddd2bf;
-  --color-forest-deep: #152e24;
-  --color-forest-soft: #e2eae3;
-  --color-lake-soft: #e0eaec;
-  --color-wood-soft: #f6e8d9;
-  --color-wood-ink: #7c4a1e;
-  --color-wood-pale: #e6c3a0; /* bois lisible sur fond vert ou bleu */
-  --color-ink: #28302b;
-  --color-muted: #59615a;
-  --color-night: #0e1a15; /* visionneuse de photos */
+  /* Matières */
+  --color-linen: #fcf8f0; /* lin : fond principal */
+  --color-sand: #f5ebd8; /* sable : surfaces secondaires */
+  --color-sand-deep: #e0cfb0; /* sable foncé : contours */
+  --color-paper: #fffdf8;
+  --color-forest: #34492f; /* vert forêt : titres, boutons */
+  --color-forest-deep: #263722;
+  --color-forest-soft: #e7ebd9;
+  --color-wood: #b9803f; /* bois miel : détails, jamais de petit texte */
+  --color-wood-soft: #f7e6cb;
+  --color-wood-pale: #edcb98; /* bois lisible sur fond vert */
+  --color-oak: #7d542b; /* chêne : texte et aplats */
+  --color-clay: #a9532f; /* terre cuite */
+  --color-reed: #8c7a33; /* roseau */
+  --color-ink: #33291e;
+  --color-muted: #67594a;
+  --color-night: #18130d; /* visionneuse de photos */
+  /* Ambiance de la page (valeurs de l'accueil : bois miel et ambre) */
+  --color-ground: #fcf8f0; /* fond */
+  --color-tint: #f8e8cb; /* bandeaux */
+  --color-tint-deep: #efd3a2; /* silhouettes dessinées */
+  --color-accent: #b9803f; /* liens et repères */
   /* États (administration et formulaires) */
-  --color-amber: #d89a4e;
-  --color-amber-ink: #7a4a12;
-  --color-amber-soft: #f8ead4;
-  --color-danger: #a13325;
-  --color-danger-soft: #fbe9e5;
+  --color-amber: #d6963f;
+  --color-amber-ink: #74440f;
+  --color-amber-soft: #fae8c8;
+  --color-danger: #9c2f22;
+  --color-danger-soft: #fae6df;
 
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-alegreya), ui-serif, Georgia, serif;
   --radius-card: 0.625rem;
-  --radius-photo: 0.25rem;
-  --shadow-soft: 0 1px 2px rgb(40 48 43 / 0.05), 0 10px 28px -16px rgb(40 48 43 / 0.25);
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-photo: 0.5rem;
+  --shadow-soft: 0 1px 2px rgb(74 50 22 / 0.06), 0 14px 34px -18px rgb(74 50 22 / 0.35);
+  --ease-out-soft: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @layer base {
@@ -56,10 +61,22 @@
   .font-serif, .section-title, .cal-caption { font-weight: 700; font-variant-numeric: lining-nums; }
   button, [role="button"], summary, label { cursor: pointer; touch-action: manipulation; }
   button:disabled { cursor: not-allowed; }
-  :focus-visible { outline: 3px solid var(--color-lake); outline-offset: 3px; border-radius: 4px; }
-  :is(.bg-forest, .bg-lake, .bg-forest-deep, .bg-night) :focus-visible { outline-color: var(--color-wood-pale); }
+  :focus-visible { outline: 3px solid var(--color-clay); outline-offset: 3px; border-radius: 4px; }
+  :is(.bg-forest, .bg-forest-deep, .bg-night) :focus-visible { outline-color: var(--color-wood-pale); }
   dialog { color: inherit; }
   body:has(dialog[open]) { overflow: hidden; }
+}
+
+/*
+ * Ambiances : même mise en page partout, seules les teintes changent.
+ * Se pose sur l'élément qui entoure la page : <div data-ambiance="lac">.
+ */
+@layer base {
+  [data-ambiance] { background: var(--color-ground); }
+  [data-ambiance="bois"] { --color-ground: #fbf6ec; --color-tint: #f2e3c9; --color-tint-deep: #dfc196; --color-accent: #a06c35; }
+  [data-ambiance="lac"] { --color-ground: #faf8ec; --color-tint: #ecebcf; --color-tint-deep: #cfc98f; --color-accent: #8c7a33; }
+  [data-ambiance="terre"] { --color-ground: #fdf7f0; --color-tint: #f7e0d0; --color-tint-deep: #e8bb9c; --color-accent: #b3603a; }
+  [data-ambiance="foyer"] { --color-ground: #fbf7ee; --color-tint: #efe6d0; --color-tint-deep: #cfc59d; --color-accent: #7c7a45; }
 }
 
 @layer components {
@@ -76,6 +93,12 @@
   @media (min-width: 40rem) {
     .photo-row { flex-direction: row; gap: 1rem; }
     .photo-row > * { flex: var(--ratio) 1 0; min-width: 0; }
+  }
+
+  /* Trois photos : sur téléphone, la première prend toute la largeur et les deux autres se partagent la ligne. */
+  @media (max-width: 39.99rem) {
+    .photo-trio { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .photo-trio > :first-child { grid-column: 1 / -1; }
   }
 
   .btn {
@@ -109,12 +132,13 @@
   .field:focus-visible { border-color: var(--color-forest); outline-offset: 1px; border-radius: 0.5rem; }
   .field[aria-invalid="true"] { border-color: var(--color-danger); }
   .label { display: block; margin-bottom: 0.375rem; font-weight: 600; font-size: 0.9375rem; }
-  .link { color: var(--color-forest); text-decoration: underline; text-decoration-color: var(--color-wood); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .link { color: var(--color-forest); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .page-title { font-family: var(--font-serif); font-weight: 700; font-variant-numeric: lining-nums; color: var(--color-forest); font-size: clamp(2.25rem, 1.55rem + 2.6vw, 3.625rem); line-height: 1.04; letter-spacing: -0.015em; }
   .section-title { font-family: var(--font-serif); color: var(--color-forest); font-size: clamp(1.875rem, 1.5rem + 1.5vw, 2.625rem); line-height: 1.1; letter-spacing: -0.01em; }
   .prose-page h2 { font-family: var(--font-serif); font-weight: 700; color: var(--color-forest); font-size: 1.5rem; line-height: 1.25; margin: 2rem 0 0.5rem; }
   .prose-page p, .prose-page ul { margin: 0.75rem 0; line-height: 1.7; }
   .prose-page ul { list-style: disc; padding-left: 1.25rem; }
-  .prose-page a { color: var(--color-forest); text-decoration: underline 2px var(--color-wood); text-underline-offset: 4px; }
+  .prose-page a { color: var(--color-forest); text-decoration: underline 2px var(--color-accent); text-underline-offset: 4px; }
 }
 
 /* Calendrier (React DayPicker) */
@@ -141,8 +165,23 @@
 .cal-end:not(.cal-start) > button { border-radius: 0 0.5rem 0.5rem 0; }
 .cal-start.cal-alone > button { border-radius: 0.5rem; }
 
-/* Seules les fenêtres et le changement de photo sont animés. */
+/*
+ * Mouvements. Changement de page : fondu court (composant <ViewTransition> du template public).
+ * Défilement : apparition unique des blocs situés plus bas (composant Reveal).
+ */
+::view-transition { pointer-events: none; }
+::view-transition-group(en-tete) { animation: none; z-index: 10; }
+::view-transition-old(en-tete) { display: none; }
+::view-transition-new(en-tete) { animation: none; }
+[data-reveal="attente"] { opacity: 0; transform: translateY(14px); }
+[data-reveal="photo"] { opacity: 0; }
+[data-reveal="visible"] { transition: opacity 620ms var(--ease-out-soft), transform 620ms var(--ease-out-soft); }
+
 @media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(.page) { animation: fade-out 110ms ease both; }
+  ::view-transition-new(.page) { animation: fade-in 240ms ease 70ms both, page-in 300ms var(--ease-out-soft) 70ms both; }
+  @keyframes fade-out { to { opacity: 0; } }
+  @keyframes page-in { from { transform: translateY(8px); } }
   .photo-in { animation: photo-in 260ms var(--ease-out-soft); }
   @keyframes photo-in { from { opacity: 0; } }
   dialog[open] { animation: dialog-in 220ms var(--ease-out-soft); }
@@ -153,12 +192,14 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
 /* Carte Leaflet : reste sous l'en-tête et les fenêtres. */
-.leaflet-container { z-index: 0; font-family: var(--font-sans) !important; background: var(--color-lake-soft) !important; }
+.leaflet-container { z-index: 0; font-family: var(--font-sans) !important; background: var(--color-sand) !important; }
 
 @media print {
   .no-print { display: none !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
   body, html { background: #fff; }
 }

@@ -221,8 +221,10 @@ Le site ne dépose aucun cookie publicitaire ou statistique. La carte OpenStreet
 
 ## Textes et apparence
 
-- Les textes de l'accueil sont dans `src/app/(public)/page.tsx`, `src/components/home/practical-info.tsx` et `src/content/home.ts`. Ceux de la page du lac sont dans `src/content/lake.ts`.
-- Les couleurs et les polices se règlent à un seul endroit : le bloc `@theme` de `src/app/globals.css`.
+- Chaque page publique a son dossier dans `src/app/(public)/` : accueil (`page.tsx`), `le-mobil-home`, `galerie`, `lac-du-der`, `infos-pratiques`, `a-propos`, `reservation`. Les équipements sont dans `src/content/home.ts` et les activités du lac dans `src/content/lake.ts`.
+- Les couleurs et les polices se règlent à un seul endroit : le bloc `@theme` de `src/app/globals.css`. Juste en dessous, les « ambiances » donnent sa teinte à chaque page (`data-ambiance="bois"`, `"lac"`, `"terre"` ou `"foyer"`).
+- Les dessins du lac sont des SVG écrits dans `src/components/illustrations/scenes.tsx`. Pour les remplacer par de vraies photos, ajoutez-les dans `src/config/photos.ts` puis utilisez `PhotoFigure` dans la page du lac.
+- Les animations sont au nombre de deux : un fondu entre les pages (`src/app/(public)/template.tsx`) et l'apparition des blocs au défilement (`src/components/ui/reveal.tsx`). Elles sont désactivées si l'appareil demande moins de mouvements.
 
 ## Photos
 

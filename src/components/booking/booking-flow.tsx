@@ -173,7 +173,7 @@ export function BookingFlow({ calendar: initialCalendar, maxGuests, cleaning, in
             </dl>
             {contact.message && <p className="mt-5 rounded-xl bg-sand p-4 break-words whitespace-pre-wrap">{contact.message}</p>}
             <div className="mt-6 border-t border-sand-deep pt-6 lg:hidden">{quote && <PriceSummary quote={quote} demo={quote.demoPricing} />}</div>
-            <p className="mt-6 rounded-xl bg-lake-soft p-4">
+            <p className="mt-6 rounded-xl bg-forest-soft p-4">
               Vous envoyez une <strong>demande</strong>, pas encore une réservation ferme. Les dates vous sont gardées {holdHours} heures, le temps que nous vous répondions. Il n&apos;y a rien à payer maintenant.
             </p>
             <label className="mt-5 flex items-start gap-3">

@@ -12,7 +12,7 @@ const LEGAL = [
 export async function SiteFooter() {
   const { contactEmail, contactPhone } = await getSettings();
   return (
-    <footer className="no-print border-t-4 border-wood bg-forest-deep text-white/85">
+    <footer className="no-print bg-forest-deep text-white/85">
       <div className="wrap grid gap-x-10 gap-y-8 py-10 md:grid-cols-[1.4fr_1.3fr_1fr] lg:py-12">
         <div>
           <p className="font-serif text-2xl text-white">{SITE.name}</p>

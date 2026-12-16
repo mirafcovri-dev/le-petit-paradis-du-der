@@ -16,7 +16,7 @@ export function SiteHeader() {
       <a href="#contenu" className="btn btn-primary fixed left-3 top-3 z-50 -translate-y-24 focus:translate-y-0">
         Aller au contenu
       </a>
-      <header className="no-print sticky inset-x-0 top-0 z-40 border-b border-sand-deep bg-linen">
+      <header style={{ viewTransitionName: "en-tete" }} className="no-print sticky inset-x-0 top-0 z-40 bg-linen shadow-[0_1px_0_var(--color-sand)]">
         <div className="wrap flex h-16 items-center justify-between gap-2 sm:gap-4 lg:h-18">
           <Link href="/" className="font-serif text-lg leading-tight text-forest min-[360px]:whitespace-nowrap min-[400px]:text-xl lg:text-2xl">
             {SITE.name}

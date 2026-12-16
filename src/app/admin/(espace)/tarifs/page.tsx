@@ -13,7 +13,7 @@ import { getSettings } from "@/services/settings";
 export const metadata: Metadata = { title: "Tarifs" };
 
 const SEASON = { LOW: "Basse saison", MID: "Moyenne saison", HIGH: "Haute saison" };
-const SEASON_STYLE = { LOW: "bg-lake-soft", MID: "bg-forest-soft text-forest", HIGH: "bg-amber-soft text-amber-ink" };
+const SEASON_STYLE = { LOW: "bg-sand", MID: "bg-forest-soft text-forest", HIGH: "bg-amber-soft text-amber-ink" };
 
 function RateFields({ rate }: { rate?: SeasonalRate }) {
   return (

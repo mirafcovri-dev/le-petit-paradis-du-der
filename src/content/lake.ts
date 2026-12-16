@@ -5,31 +5,39 @@
 export interface LakeTopic {
   title: string;
   text: string;
+  /** Le conseil pratique, en une phrase. */
+  tip: string;
 }
 
-export const LAKE_TOPICS: LakeTopic[] = [
-  {
-    title: "Se baigner",
-    text: "Le lac compte six plages aménagées, surveillées en été. Il y a du sable, de l'herbe, et l'eau reste peu profonde au bord, ce qui est pratique avec des enfants. Les dates de surveillance changent d'une année à l'autre, vérifiez-les avant de venir.",
+export const LAKE = {
+  baignade: {
+    title: "La baignade",
+    text: "Six plages sont aménagées autour du lac, avec du sable et de l'herbe. L'eau reste peu profonde au bord, ce qui est pratique avec des enfants.",
+    tip: "Les plages sont surveillées en été. Les dates changent chaque année, vérifiez-les avant de venir.",
   },
-  {
-    title: "Faire le tour du lac à vélo",
-    text: "Un itinéraire cyclable fait le tour complet. Il passe sur les digues, le long des roseaux, et devant les ports et les plages. Le parcours est presque plat. Rien n'oblige à tout faire : on peut partir d'une plage, rouler un moment et revenir par le même chemin.",
+  velo: {
+    title: "Le vélo",
+    text: "Un itinéraire fait le tour du lac, sur les digues et le long des roseaux. Le parcours est presque plat.",
+    tip: "Rien n'oblige à tout faire : partez d'une plage, roulez un moment et revenez par le même chemin.",
   },
-  {
-    title: "Naviguer",
-    text: "On peut faire de la voile, de la planche à voile, du canoë, du paddle ou du bateau à moteur. Chaque activité a sa zone. La plupart des loueurs et des clubs se trouvent à la station nautique de Giffaumont-Champaubert.",
+  grues: {
+    title: "Les grues cendrées",
+    text: "Le lac est une grande étape de leur migration. Elles sont là de l'automne à la fin de l'hiver, et on les entend souvent avant de les voir.",
+    tip: "Venez au lever du jour ou à la tombée de la nuit, avec des jumelles et des vêtements chauds. Restez à distance pour ne pas les déranger.",
   },
-  {
-    title: "Voir passer les grues",
-    text: "Le lac est une grande étape de la migration des grues cendrées. Elles sont là de l'automne à la fin de l'hiver. Le mieux est de venir au lever du jour, quand elles quittent le lac, ou à la tombée de la nuit, quand elles reviennent. Prenez des jumelles et des vêtements chauds, et restez à distance pour ne pas les déranger.",
+  foret: {
+    title: "La forêt",
+    text: "Le PRL est entouré d'arbres et la forêt borde une partie du lac. On y va l'été pour l'ombre, l'automne pour les couleurs.",
+    tip: "Prévoyez de bonnes chaussures après la pluie.",
   },
-  {
-    title: "Marcher en forêt",
-    text: "Le PRL est entouré d'arbres et la forêt borde une partie du lac. C'est agréable en été pour l'ombre, et en automne pour les couleurs. Prévoyez de bonnes chaussures après la pluie.",
+  navigation: {
+    title: "La navigation",
+    text: "Voile, planche à voile, canoë, paddle ou bateau à moteur : chaque activité a sa zone sur le lac.",
+    tip: "La plupart des loueurs et des clubs sont à la station nautique de Giffaumont-Champaubert.",
   },
-  {
-    title: "Regarder le lac changer",
-    text: "Le niveau de l'eau n'est pas le même toute l'année. Le lac se remplit en hiver et au printemps, puis il baisse à la fin de l'été et en automne. On voit alors apparaître des bancs de vase et des îlots, où les oiseaux viennent se nourrir. Dans les villages autour, il y a aussi des églises et des maisons à pans de bois à visiter.",
+  villages: {
+    title: "Les villages",
+    text: "Autour du lac, les maisons et les églises sont souvent à pans de bois. Outines et Châtillon-sur-Broué ont chacun la leur, sur la route des églises à pans de bois.",
+    tip: "L'office de tourisme propose un plan de cette route.",
   },
-];
+} satisfies Record<string, LakeTopic>;

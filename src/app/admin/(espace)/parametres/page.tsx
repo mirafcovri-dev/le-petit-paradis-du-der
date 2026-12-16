@@ -67,7 +67,7 @@ export default async function SettingsPage() {
           </ActionForm>
         </Panel>
         <div className="space-y-6">
-          <Panel title="Infos pratiques du site" intro="Ces deux textes sont visibles par tous sur la page d'accueil. Laissez vide si vous préférez que les voyageurs vous posent la question.">
+          <Panel title="Infos pratiques du site" intro="Ces deux textes sont visibles par tous sur la page Infos pratiques. Laissez vide si vous préférez que les voyageurs vous posent la question.">
             <ActionForm action={savePracticalInfo} submit="Enregistrer">
               <div className="space-y-5">
                 <TextArea label="Commerces à proximité" name="nearbyShops" maxLength={3000} rows={4} defaultValue={v(s.nearbyShops)} hint="Alimentation, boulangerie, pharmacie…" />

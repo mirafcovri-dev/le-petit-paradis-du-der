@@ -29,7 +29,7 @@ export function QuickSearch({ calendar, maxGuests }: { calendar: PublicCalendar;
 
   const dateButton = (label: string, value: string | null) => (
     <button type="button" onClick={open} aria-haspopup="dialog" className="flex min-h-14 w-full items-center gap-3 rounded-lg border border-sand-deep bg-paper px-3 text-left transition-colors hover:border-forest">
-      <CalendarDays aria-hidden className="size-5 shrink-0 text-wood" />
+      <CalendarDays aria-hidden className="size-5 shrink-0 text-accent" />
       <span className="leading-tight">
         <span className="block text-sm text-muted">{label}</span>
         <span className="font-semibold">{value ? formatDateShort(value) : "Choisir"}</span>

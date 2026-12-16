@@ -16,9 +16,9 @@ const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt
 function toHtml(text: string): string {
   const body = escapeHtml(text)
     .split(/\n{2,}/)
-    .map((p) => `<p style="margin:0 0 16px">${p.replace(/\n/g, "<br>").replace(/https?:\/\/[^\s<]+/g, (url) => `<a href="${url}" style="color:#1e3f32">${url}</a>`)}</p>`)
+    .map((p) => `<p style="margin:0 0 16px">${p.replace(/\n/g, "<br>").replace(/https?:\/\/[^\s<]+/g, (url) => `<a href="${url}" style="color:#34492f">${url}</a>`)}</p>`)
     .join("");
-  return `<div style="background:#f2ece1;padding:24px"><div style="max-width:560px;margin:auto;background:#fff;border-radius:12px;padding:28px;font:16px/1.55 Arial,sans-serif;color:#28302b"><p style="margin:0 0 20px;font:22px Georgia,serif;color:#1e3f32">Le petit Paradis du Der</p>${body}</div></div>`;
+  return `<div style="background:#f5ebd8;padding:24px"><div style="max-width:560px;margin:auto;background:#fff;border-radius:12px;padding:28px;font:16px/1.55 Arial,sans-serif;color:#33291e"><p style="margin:0 0 20px;font:22px Georgia,serif;color:#34492f">Le petit Paradis du Der</p>${body}</div></div>`;
 }
 
 /**
