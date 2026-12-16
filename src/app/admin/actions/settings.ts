@@ -98,8 +98,14 @@ export async function saveContact(_: ActionState, form: FormData) {
 }
 export async function saveStayRules(_: ActionState, form: FormData) {
   return runAdmin(async (user) => {
-    await updateSettings(parseOrThrow(schema.staySettingsSchema, read(form)), user.id);
+    await updateSettings({ ...parseOrThrow(schema.staySettingsSchema, read(form)), stayTimesConfirmed: true }, user.id);
     return "Règles du séjour enregistrées.";
+  });
+}
+export async function savePracticalInfo(_: ActionState, form: FormData) {
+  return runAdmin(async (user) => {
+    await updateSettings(parseOrThrow(schema.practicalSettingsSchema, read(form)), user.id);
+    return "Infos pratiques enregistrées.";
   });
 }
 export async function saveLegal(_: ActionState, form: FormData) {

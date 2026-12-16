@@ -91,10 +91,10 @@ async function main() {
     console.log(`${name} : ${meta.width}×${meta.height}`);
   }
 
-  // Image de partage (Open Graph) : illustration officielle du logement.
-  const illustration = path.join(OUT, "illustration.jpg");
-  if (existsSync(illustration)) {
-    await sharp(illustration).resize(1200, 630, { fit: "contain", background: "#fffdf8" }).jpeg({ quality: 86 }).toFile(path.join(OUT, "partage.jpg"));
+  // Image de partage (Open Graph) : la vraie photo du mobil-home, cadrée sur la terrasse.
+  const exteriorOut = path.join(OUT, "exterieur.jpg");
+  if (existsSync(exteriorOut)) {
+    await sharp(exteriorOut).extract({ left: 0, top: 480, width: 1920, height: 1008 }).resize(1200, 630).jpeg({ quality: 86 }).toFile(path.join(OUT, "partage.jpg"));
   }
   mkdirSync(path.dirname(MANIFEST), { recursive: true });
   writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + "\n");

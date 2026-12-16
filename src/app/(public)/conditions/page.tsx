@@ -15,7 +15,7 @@ export default async function TermsPage() {
       <h2>Acompte et solde</h2>
       <p>Un acompte de {s.depositPercent} % du total est demandé après la confirmation. Les propriétaires précisent le mode de règlement de l&apos;acompte et du solde.</p>
       <h2>Arrivée et départ</h2>
-      <p>Arrivée à partir de {s.checkInTime}, départ avant {s.checkOutTime}.</p>
+      <p>{s.stayTimesConfirmed ? `Arrivée à partir de ${s.checkInTime}, départ avant ${s.checkOutTime}.` : "Les heures d'arrivée et de départ sont convenues avec les propriétaires avant le séjour."}</p>
       <h2>Capacité</h2>
       <p>Le logement accueille {s.maxGuests} personnes au maximum, enfants compris.</p>
       <h2>Annulation</h2>

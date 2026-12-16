@@ -293,6 +293,11 @@ model PropertySettings {
   maxGuests                Int      @default(6)
   checkInTime              String   @default("16:00")
   checkOutTime             String   @default("10:00")
+  /// Faux tant que les propriétaires n'ont pas enregistré leurs horaires : le site ne les affiche pas.
+  stayTimesConfirmed       Boolean  @default(false)
+  // Infos pratiques publiques, facultatives
+  nearbyShops              String?
+  parkingInfo              String?
   cleaningFeeCents         Int      @default(0)
   cleaningMandatory        Boolean  @default(false)
   touristTaxPerAdultCents  Int      @default(0)

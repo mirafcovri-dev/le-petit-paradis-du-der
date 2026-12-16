@@ -24,7 +24,7 @@ export function WelcomeSheetView({ sheet }: { sheet: WelcomeSheet }) {
         </dl>
       )}
       {sections.map(([title, text]) => (
-        <section key={title}><h3 className="font-serif text-lg text-forest-deep">{title}</h3><p className="mt-1 break-words whitespace-pre-wrap">{text}</p></section>
+        <section key={title}><h3 className="font-serif text-lg text-forest">{title}</h3><p className="mt-1 break-words whitespace-pre-wrap">{text}</p></section>
       ))}
     </div>
   );

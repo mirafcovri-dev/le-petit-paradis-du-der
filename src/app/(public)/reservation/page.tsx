@@ -7,7 +7,7 @@ import { getSettings } from "@/services/settings";
 
 export const metadata: Metadata = {
   title: "Réserver votre séjour",
-  description: "Vérifiez les disponibilités du mobil-home au Lac du Der, calculez le prix de votre séjour et envoyez votre demande directement aux propriétaires.",
+  description: "Choisissez vos dates, voyez le prix du séjour dans notre mobil-home au Lac du Der et envoyez-nous votre demande directement.",
   alternates: { canonical: "/reservation" },
 };
 
@@ -29,9 +29,9 @@ export default async function ReservationPage({ searchParams }: { searchParams: 
   const rejected = (from || to) && !departure;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
+    <div className="wrap py-8 lg:py-11">
       <h1 className="section-title">Réserver votre séjour</h1>
-      <p className="mt-3 mb-8 max-w-2xl text-lg text-muted">Directement auprès des propriétaires, sans commission de plateforme.</p>
+      <p className="reading mt-3 mb-7">Choisissez vos dates et laissez-nous vos coordonnées. Nous recevons votre demande directement et nous vous répondons.</p>
       {rejected && <p role="status" className="mb-6 rounded-xl bg-amber-soft p-4 text-amber-ink">Les dates demandées ne sont pas disponibles. Choisissez une autre période dans le calendrier.</p>}
       <BookingFlow
         calendar={calendar}

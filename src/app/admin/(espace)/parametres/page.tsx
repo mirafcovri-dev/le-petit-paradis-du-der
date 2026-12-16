@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { deleteDemo, saveContact, saveLegal, saveStayRules, saveWelcome, updatePassword } from "@/app/admin/actions/settings";
+import { deleteDemo, saveContact, saveLegal, savePracticalInfo, saveStayRules, saveWelcome, updatePassword } from "@/app/admin/actions/settings";
 import { ActionForm } from "@/components/admin/action-form";
 import { Field, Notice, PageTitle, Panel, TextArea } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/auth";
@@ -37,6 +37,7 @@ export default async function SettingsPage() {
           </ActionForm>
         </Panel>
         <Panel title="Règles du séjour">
+          {!s.stayTimesConfirmed && <div className="mb-5"><Notice tone="warning">Les heures d&apos;arrivée et de départ ci-dessous sont des valeurs par défaut. Le site ne les affiche pas encore. Vérifiez-les, puis enregistrez pour les publier.</Notice></div>}
           <ActionForm action={saveStayRules} submit="Enregistrer">
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label="Arrivée à partir de" name="checkInTime" type="time" required defaultValue={s.checkInTime} />
@@ -66,6 +67,14 @@ export default async function SettingsPage() {
           </ActionForm>
         </Panel>
         <div className="space-y-6">
+          <Panel title="Infos pratiques du site" intro="Ces deux textes sont visibles par tous sur la page d'accueil. Laissez vide si vous préférez que les voyageurs vous posent la question.">
+            <ActionForm action={savePracticalInfo} submit="Enregistrer">
+              <div className="space-y-5">
+                <TextArea label="Commerces à proximité" name="nearbyShops" maxLength={3000} rows={4} defaultValue={v(s.nearbyShops)} hint="Alimentation, boulangerie, pharmacie…" />
+                <TextArea label="Stationnement" name="parkingInfo" maxLength={3000} defaultValue={v(s.parkingInfo)} />
+              </div>
+            </ActionForm>
+          </Panel>
           <Panel title="Informations légales" intro="Elles complètent les mentions légales et les conditions du site.">
             <ActionForm action={saveLegal} submit="Enregistrer">
               <div className="space-y-5">

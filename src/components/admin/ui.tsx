@@ -5,7 +5,7 @@ import { STATUS } from "@/lib/labels";
 export function PageTitle({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-      <h1 className="font-serif text-3xl text-forest-deep">{title}</h1>
+      <h1 className="font-serif text-3xl text-forest">{title}</h1>
       {children}
     </div>
   );
@@ -14,7 +14,7 @@ export function PageTitle({ title, children }: { title: string; children?: React
 export function Panel({ title, intro, children, id }: { title?: string; intro?: ReactNode; children: ReactNode; id?: string }) {
   return (
     <section id={id} className="card p-5 sm:p-6">
-      {title && <h2 className="font-serif text-xl text-forest-deep">{title}</h2>}
+      {title && <h2 className="font-serif text-xl text-forest">{title}</h2>}
       {intro && <p className="mt-1.5 max-w-2xl text-muted">{intro}</p>}
       <div className={title || intro ? "mt-5" : ""}>{children}</div>
     </section>

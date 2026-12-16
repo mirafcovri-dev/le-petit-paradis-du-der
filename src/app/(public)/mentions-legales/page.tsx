@@ -22,7 +22,7 @@ export default async function LegalNoticePage() {
       <h2>Médiation</h2>
       <p>Si les propriétaires louent à titre professionnel, le médiateur compétent est : <Configured value={s.mediatorInfo} /></p>
       <h2>Crédits</h2>
-      <p>Photos et illustration : propriétaires du logement. Sur la photo extérieure, des panneaux et une plaque d&apos;immatriculation ont été masqués. Carte : © contributeurs OpenStreetMap.</p>
+      <p>Photos et illustration : propriétaires du logement. Sur la photo extérieure, des panneaux et une plaque d&apos;immatriculation ont été masqués. Carte : © contributeurs OpenStreetMap.</p>
     </LegalPage>
   );
 }

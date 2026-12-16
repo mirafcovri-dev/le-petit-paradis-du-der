@@ -7,7 +7,7 @@ import type { BookingWithDetails } from "./bookings";
 import { guestUrl } from "./guest-access";
 import { getSettings } from "./settings";
 
-const signoff = "À bientôt au bord du lac,\nLe petit Paradis du Der";
+const signoff = "À bientôt,\nLe petit Paradis du Der";
 const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? "s" : ""}`;
 
 function summary(b: BookingWithDetails): string {
@@ -46,7 +46,7 @@ export async function notifyBookingRequest(b: BookingWithDetails): Promise<boole
     bookingId: b.id,
     replyTo: contactEmail ?? undefined,
     subject: `Votre demande de séjour ${b.reference} est bien reçue`,
-    text: `Bonjour ${b.guest.firstName},\n\nMerci pour votre demande. Elle n'est pas encore confirmée : nous la vérifions et revenons vers vous rapidement. ${deadline}\n\n${summary(b)}\n\nSuivre votre demande :\n${guestUrl(b)}\n\n${await contactLines()}\n\n${signoff}`,
+    text: `Bonjour ${b.guest.firstName},\n\nMerci pour votre demande. Elle n'est pas encore confirmée : nous vérifions les dates et nous vous répondons rapidement. ${deadline}\n\n${summary(b)}\n\nSuivre votre demande :\n${guestUrl(b)}\n\n${await contactLines()}\n\n${signoff}`,
   });
   if (ownerEmail) {
     await sendEmail({
@@ -66,7 +66,7 @@ export async function notifyStatusChange(b: BookingWithDetails): Promise<boolean
   const deposit = b.price && b.price.depositCents > 0 && env.stripe ? `\n\nVous pouvez régler l'acompte de ${formatCents(b.price.depositCents)} depuis votre espace séjour.` : "";
   const messages: Partial<Record<Booking["status"], { subject: string; intro: string }>> = {
     CONFIRMED: { subject: "Votre séjour est confirmé", intro: `Bonne nouvelle : votre séjour est confirmé !${deposit}\n\nVotre espace séjour, avec les informations d'arrivée à l'approche de la date :\n${guestUrl(b)}` },
-    REFUSED: { subject: "Votre demande de séjour", intro: `Nous ne pouvons malheureusement pas donner suite à votre demande pour ces dates.${reason}\n\nD'autres périodes sont peut-être disponibles :\n${env.appUrl}/reservation` },
+    REFUSED: { subject: "Votre demande de séjour", intro: `Nous ne pouvons malheureusement pas vous accueillir à ces dates.${reason}\n\nD'autres périodes sont peut-être disponibles :\n${env.appUrl}/reservation` },
     CANCELLED: { subject: "Votre séjour est annulé", intro: `Votre réservation est annulée.${reason}` },
     EXPIRED: { subject: "Votre demande de séjour a expiré", intro: `Nous n'avons pas pu confirmer votre demande à temps et les dates ont été libérées. Vous pouvez refaire une demande :\n${env.appUrl}/reservation` },
   };

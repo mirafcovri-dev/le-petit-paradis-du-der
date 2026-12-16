@@ -93,7 +93,7 @@ export function StayCalendar({ calendar, value, onChange, twoMonths = true }: Pr
       />
       <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
         <li className="flex items-center gap-2"><span aria-hidden className="size-4 rounded border border-sand-deep bg-white" />Disponible</li>
-        <li className="flex items-center gap-2"><span aria-hidden className="size-4 rounded border border-sand-deep bg-[repeating-linear-gradient(135deg,transparent_0_3px,rgb(150_104_63/0.35)_3px_5px)]" />Indisponible</li>
+        <li className="flex items-center gap-2"><span aria-hidden className="size-4 rounded border border-sand-deep bg-[repeating-linear-gradient(135deg,transparent_0_3px,color-mix(in_srgb,var(--color-wood)_50%,transparent)_3px_5px)]" />Indisponible</li>
         <li className="flex items-center gap-2"><span aria-hidden className="size-4 rounded bg-forest" />Votre séjour</li>
       </ul>
     </div>

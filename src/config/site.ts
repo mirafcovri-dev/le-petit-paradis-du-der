@@ -3,7 +3,7 @@ export const SITE = {
   name: "Le petit Paradis du Der",
   title: "Location mobil-home au Lac du Der, à Larzicourt | Le petit Paradis du Der",
   description:
-    "Location de mobil-home au Lac du Der : 3 chambres, 6 personnes, climatisation et grande terrasse en bois, au cœur de la forêt sur la presqu'île de Larzicourt. Réservation directe, sans commission.",
+    "Nous louons notre mobil-home au PRL de la Forêt, à Larzicourt, près du Lac du Der. Trois chambres, six couchages, climatisation et terrasse en bois. Réservation directe auprès des propriétaires.",
   locality: "Larzicourt",
   postalCode: "51290",
   // Larzicourt est une commune de la Marne (source : geo.api.gouv.fr, code INSEE 51316).
@@ -18,9 +18,10 @@ export const MAP_AREA = { lat: 48.60513, lng: 4.71613, radiusMeters: 450 } as co
 export const NAV = [
   { href: "/", label: "Accueil" },
   { href: "/#mobil-home", label: "Le mobil-home" },
-  { href: "/galerie", label: "Galerie" },
-  { href: "/#equipements", label: "Équipements" },
+  { href: "/galerie", label: "Photos" },
+  { href: "/#disponibilites", label: "Dates et prix" },
   { href: "/lac-du-der", label: "Le Lac du Der" },
-  { href: "/#disponibilites", label: "Disponibilités" },
+  { href: "/#infos-pratiques", label: "Infos pratiques" },
+  { href: "/#a-propos", label: "À propos" },
   { href: "/#contact", label: "Contact" },
 ] as const;

@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Planning" };
 const KINDS: Record<PlanningKind | "free", { label: string; letter: string; className: string }> = {
   direct: { label: "Réservation directe", letter: "R", className: "bg-forest text-white" },
   pending: { label: "Demande en attente", letter: "D", className: "bg-amber-soft text-amber-ink ring-2 ring-inset ring-amber" },
-  airbnb: { label: "Airbnb", letter: "A", className: "bg-[#38687d] text-white" },
+  airbnb: { label: "Airbnb", letter: "A", className: "bg-lake text-white" },
   blocked: { label: "Bloqué", letter: "B", className: "bg-sand-deep text-ink" },
   free: { label: "Libre", letter: "", className: "border border-sand-deep bg-paper" },
 };
@@ -41,7 +41,7 @@ export default async function PlanningPage({ searchParams }: { searchParams: Pro
         <section aria-label="Calendrier du mois" className="card p-3 sm:p-6">
           <div className="mb-4 flex items-center justify-between">
             <Link href={`?mois=${p.previous.slice(0, 7)}`} aria-label={`Mois précédent, ${monthName(p.previous)}`} scroll={false} className={arrow}><ChevronLeft aria-hidden /></Link>
-            <h2 aria-live="polite" className="font-serif text-xl text-forest-deep first-letter:uppercase">{monthName(month)}</h2>
+            <h2 aria-live="polite" className="font-serif text-xl text-forest first-letter:uppercase">{monthName(month)}</h2>
             <Link href={`?mois=${p.next.slice(0, 7)}`} aria-label={`Mois suivant, ${monthName(p.next)}`} scroll={false} className={arrow}><ChevronRight aria-hidden /></Link>
           </div>
           <div aria-hidden className="mb-1 grid grid-cols-7 text-center text-sm text-muted">
@@ -55,7 +55,7 @@ export default async function PlanningPage({ searchParams }: { searchParams: Pro
               const overlap = new Set(items.map((x) => x.kind)).size > 1;
               const href = item?.bookingId ? `/admin/reservations/${item.bookingId}` : item ? `#${item.id}` : day >= now ? `?mois=${month.slice(0, 7)}&debut=${day}#bloquer` : null;
               const label = `${formatDateLong(day)} : ${items.length ? items.map((x) => `${KINDS[x.kind].label}, ${x.title}`).join(" et ") : "libre"}`;
-              const className = `flex h-14 flex-col items-center justify-center rounded-lg leading-tight sm:h-18 ${kind.className} ${day < now ? "opacity-55" : ""} ${day === now ? "outline-3 outline-offset-1 outline-amber" : ""} ${overlap ? "ring-3 ring-danger" : ""}`;
+              const className = `flex h-14 flex-col items-center justify-center rounded-lg leading-tight sm:h-18 ${kind.className} ${day < now ? "opacity-75" : ""} ${day === now ? "outline-3 outline-offset-1 outline-amber" : ""} ${overlap ? "ring-3 ring-danger" : ""}`;
               const content = (
                 <>
                   <span className="font-semibold tabular-nums">{Number(day.slice(8))}</span>

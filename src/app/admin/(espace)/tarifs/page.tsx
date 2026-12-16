@@ -13,7 +13,7 @@ import { getSettings } from "@/services/settings";
 export const metadata: Metadata = { title: "Tarifs" };
 
 const SEASON = { LOW: "Basse saison", MID: "Moyenne saison", HIGH: "Haute saison" };
-const SEASON_STYLE = { LOW: "bg-lake-soft", MID: "bg-forest-soft text-forest-deep", HIGH: "bg-amber-soft text-amber-ink" };
+const SEASON_STYLE = { LOW: "bg-lake-soft", MID: "bg-forest-soft text-forest", HIGH: "bg-amber-soft text-amber-ink" };
 
 function RateFields({ rate }: { rate?: SeasonalRate }) {
   return (
@@ -55,7 +55,7 @@ export default async function RatesPage() {
         )}
       </div>
 
-      <h2 className="mb-3 font-serif text-2xl text-forest-deep">Prix par période</h2>
+      <h2 className="mb-3 font-serif text-2xl text-forest">Prix par période</h2>
       <p className="mb-4 max-w-2xl text-muted">Une nuit sans période tarifaire n&apos;est pas réservable. Une période propre à une année l&apos;emporte sur une période qui revient chaque année.</p>
       <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
         {rates.map((r) => {
@@ -71,7 +71,7 @@ export default async function RatesPage() {
                     <span className="block text-muted">{plural(r.minNights, "nuit")} minimum</span>
                   </span>
                   <span className="text-right">
-                    <span className="block font-serif text-2xl whitespace-nowrap text-forest-deep">{formatCents(r.pricePerNightCents)}</span>
+                    <span className="block font-serif text-2xl whitespace-nowrap text-forest">{formatCents(r.pricePerNightCents)}</span>
                     <span className="text-sm text-muted">par nuit</span>
                   </span>
                 </span>

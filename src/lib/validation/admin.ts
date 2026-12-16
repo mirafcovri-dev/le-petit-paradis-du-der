@@ -42,6 +42,7 @@ export const staySettingsSchema = z.object({
 });
 const line = text(300).transform((v) => v || null);
 const paragraph = text(3000).transform((v) => v || null);
+export const practicalSettingsSchema = z.object({ nearbyShops: paragraph, parkingInfo: paragraph });
 export const legalSettingsSchema = z.object({ legalName: line, legalAddress: line, legalRegistration: line, hostingProvider: paragraph, mediatorInfo: paragraph, cancellationPolicy: paragraph });
 export const welcomeSettingsSchema = z.object({
   welcomeAddress: paragraph,

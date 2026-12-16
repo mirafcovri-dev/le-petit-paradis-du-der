@@ -4,40 +4,45 @@ import { LocationMap } from "@/components/home/location-map";
 import { LAKE_TOPICS } from "@/content/lake";
 
 export const metadata: Metadata = {
-  title: "Que faire au Lac du Der depuis Larzicourt",
-  description: "Plages, tour du lac à vélo, sports nautiques, grues cendrées et balades en forêt : idées de visites pour vos vacances en famille au Lac du Der, près de Larzicourt.",
+  title: "Que faire autour du Lac du Der",
+  description: "Plages, vélo, sports nautiques, grues cendrées et balades en forêt : nos idées de sorties au Lac du Der pendant un séjour en famille à Larzicourt.",
   alternates: { canonical: "/lac-du-der" },
 };
 
 export default function LakePage() {
   return (
-    <article className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:py-16">
-      <h1 className="section-title max-w-3xl">Que faire au Lac du Der depuis la presqu&apos;île de Larzicourt</h1>
-      <p className="mt-5 max-w-3xl text-lg leading-relaxed">
-        Mis en eau en 1974 pour réguler le cours de la Marne, le Lac du Der est devenu une destination à part entière, entre la Marne et la Haute-Marne. Voici de quoi remplir un week-end ou une semaine, en toute saison.
-      </p>
-      <div className="mt-12">
-        {LAKE_TOPICS.map(({ icon: Icon, title, long }) => (
-          <section key={title} className="grid gap-3 border-t border-sand-deep py-8 sm:grid-cols-[17rem_1fr] sm:gap-8">
-            <h2 className="flex items-center gap-3 self-start font-serif text-xl text-forest-deep">
-              <Icon aria-hidden strokeWidth={1.7} className="shrink-0 text-lake" />
-              {title}
-            </h2>
-            <p className="text-lg leading-relaxed">{long}</p>
-          </section>
-        ))}
-      </div>
-      <p className="rounded-card bg-lake-soft p-6 text-lg">
-        Horaires, dates de surveillance des plages et animations :{" "}
-        <a className="link" href="https://www.lacduder.com" rel="noopener" target="_blank">site de l&apos;office de tourisme du Lac du Der</a>.
-      </p>
-      <h2 className="mt-14 mb-5 font-serif text-2xl text-forest-deep">Se repérer</h2>
-      <LocationMap />
-      <div className="mt-12 flex flex-wrap items-center justify-between gap-5 rounded-card bg-forest p-7 text-white">
-        <p className="max-w-xl font-serif text-xl">Le mobil-home se trouve sur la presqu&apos;île, au milieu des arbres.</p>
-        <div className="flex flex-wrap gap-3">
-          <Link href="/reservation" className="btn btn-light">Voir les disponibilités</Link>
-          <Link href="/galerie" className="btn border border-white/50">Voir les photos</Link>
+    <article>
+      <header className="bg-lake text-white">
+        <div className="wrap grid gap-x-14 gap-y-4 py-9 lg:grid-cols-12 lg:items-end lg:py-14">
+          <h1 className="section-title text-white! lg:col-span-6">Que faire autour du Lac du Der ?</h1>
+          <p className="reading text-white/90 lg:col-span-6">Le lac a été mis en eau en 1974 pour réguler la Marne. Il s&apos;étend entre la Marne et la Haute-Marne. Voici quelques idées pour occuper un week-end ou une semaine depuis Larzicourt.</p>
+        </div>
+      </header>
+      <div className="wrap band">
+        <div className="gap-x-14 md:columns-2">
+          {LAKE_TOPICS.map(({ title, text }) => (
+            <section key={title} className="mb-8 break-inside-avoid">
+              <h2 className="font-serif text-2xl text-lake">{title}</h2>
+              <p className="reading mt-2">{text}</p>
+            </section>
+          ))}
+        </div>
+        <div className="mt-2 grid gap-x-14 gap-y-7 border-t border-sand-deep pt-9 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 className="font-serif text-2xl text-forest">Avant de partir</h2>
+            <div className="reading mt-2">
+              <p>
+                Pour les horaires, les dates de surveillance des plages et les animations, le mieux est de consulter le{" "}
+                <a className="link" href="https://www.lacduder.com" rel="noopener" target="_blank">site de l&apos;office de tourisme du Lac du Der</a>.
+              </p>
+              <p>Le mobil-home se trouve sur la presqu&apos;île de Larzicourt. La carte montre le secteur.</p>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/reservation" className="btn btn-primary">Choisir mes dates</Link>
+              <Link href="/galerie" className="btn btn-outline">Voir le mobil-home en photos</Link>
+            </div>
+          </div>
+          <div className="lg:col-span-7"><LocationMap /></div>
         </div>
       </div>
     </article>

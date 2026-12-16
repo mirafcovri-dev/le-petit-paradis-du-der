@@ -1,27 +1,40 @@
 @import "tailwindcss";
 
+/*
+ * Palette de la maison. Les cinq couleurs de base sont celles choisies par les propriétaires,
+ * les autres en sont dérivées (textes lisibles, fonds doux, états). Aucune couleur ailleurs.
+ */
 @theme {
-  --color-paper: #fffdf9;
-  --color-linen: #faf6ef;
-  --color-sand: #f0e8db;
-  --color-sand-deep: #dccfba;
-  --color-wood: #96683f;
-  --color-forest: #1f4536;
-  --color-forest-deep: #143026;
-  --color-forest-soft: #e3ebe3;
-  --color-lake: #4d7f95;
-  --color-lake-soft: #dfeaee;
-  --color-amber: #c98a2b;
-  --color-amber-ink: #84540d;
-  --color-amber-soft: #f9ebd0;
-  --color-ink: #26302b;
-  --color-muted: #5a645d;
+  /* Couleurs de base */
+  --color-linen: #faf8f5; /* blanc cassé : fond principal */
+  --color-sand: #f2ece1; /* bois clair : sections secondaires */
+  --color-forest: #1e3f32; /* pinède : titres, boutons */
+  --color-lake: #2b5b6c; /* lac : environnement, liens secondaires */
+  --color-wood: #b87d4b; /* bois miel : filets et détails, jamais de petit texte */
+  /* Dérivées */
+  --color-paper: #fffefc;
+  --color-sand-deep: #ddd2bf;
+  --color-forest-deep: #152e24;
+  --color-forest-soft: #e2eae3;
+  --color-lake-soft: #e0eaec;
+  --color-wood-soft: #f6e8d9;
+  --color-wood-ink: #7c4a1e;
+  --color-wood-pale: #e6c3a0; /* bois lisible sur fond vert ou bleu */
+  --color-ink: #28302b;
+  --color-muted: #59615a;
+  --color-night: #0e1a15; /* visionneuse de photos */
+  /* États (administration et formulaires) */
+  --color-amber: #d89a4e;
+  --color-amber-ink: #7a4a12;
+  --color-amber-soft: #f8ead4;
   --color-danger: #a13325;
   --color-danger-soft: #fbe9e5;
+
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-young-serif), ui-serif, Georgia, serif;
-  --radius-card: 1.125rem;
-  --shadow-soft: 0 1px 2px rgb(38 48 43 / 0.05), 0 10px 28px -14px rgb(38 48 43 / 0.22);
+  --font-serif: var(--font-alegreya), ui-serif, Georgia, serif;
+  --radius-card: 0.625rem;
+  --radius-photo: 0.25rem;
+  --shadow-soft: 0 1px 2px rgb(40 48 43 / 0.05), 0 10px 28px -16px rgb(40 48 43 / 0.25);
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -40,84 +53,98 @@
   }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
-  .font-serif, .section-title, .cal-caption { font-variant-numeric: lining-nums; }
+  .font-serif, .section-title, .cal-caption { font-weight: 700; font-variant-numeric: lining-nums; }
   button, [role="button"], summary, label { cursor: pointer; touch-action: manipulation; }
   button:disabled { cursor: not-allowed; }
   :focus-visible { outline: 3px solid var(--color-lake); outline-offset: 3px; border-radius: 4px; }
+  :is(.bg-forest, .bg-lake, .bg-forest-deep, .bg-night) :focus-visible { outline-color: var(--color-wood-pale); }
   dialog { color: inherit; }
   body:has(dialog[open]) { overflow: hidden; }
 }
 
 @layer components {
+  /* Largeur commune des pages, et respiration verticale des sections. */
+  .wrap { width: 100%; max-width: 88rem; margin-inline: auto; padding-inline: clamp(1rem, 0.25rem + 3vw, 3rem); }
+  .band { padding-block: clamp(2.75rem, 1.9rem + 3vw, 4.75rem); }
+  .reading { font-size: 1.0625rem; line-height: 1.65; max-width: 38rem; }
+  .reading p + p { margin-top: 0.9em; }
+  @media (min-width: 64rem) { .reading { font-size: 1.125rem; } }
+  .caption { margin-top: 0.5rem; font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.0625rem; line-height: 1.35; color: var(--color-muted); }
+
+  /* Rangée de photos non recadrées : chacune occupe une largeur proportionnelle à son format. */
+  .photo-row { display: flex; flex-direction: column; gap: 1.25rem; }
+  @media (min-width: 40rem) {
+    .photo-row { flex-direction: row; gap: 1rem; }
+    .photo-row > * { flex: var(--ratio) 1 0; min-width: 0; }
+  }
+
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-    min-height: 3rem; padding: 0.625rem 1.375rem; border-radius: 999px;
+    min-height: 3rem; padding: 0.625rem 1.375rem; border-radius: 0.5rem;
     font-weight: 600; line-height: 1.2; text-align: center;
     transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 160ms var(--ease-out-soft);
   }
-  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:active:not(:disabled) { transform: scale(0.98); }
   .btn:disabled { opacity: 0.55; }
   .btn-primary { background: var(--color-forest); color: #fff; }
   .btn-light { background: var(--color-paper); color: var(--color-forest-deep); }
   .btn-outline { border: 1.5px solid color-mix(in srgb, var(--color-forest) 35%, transparent); color: var(--color-forest); background: transparent; }
+  .btn-ghost { border: 1.5px solid rgb(255 255 255 / 0.55); color: #fff; }
   .btn-danger { background: var(--color-danger); color: #fff; }
   .btn-sm { min-height: 2.75rem; padding: 0.5rem 1rem; font-size: 0.9375rem; }
   @media (hover: hover) {
     .btn-primary:hover:not(:disabled) { background: var(--color-forest-deep); }
-    .btn-light:hover:not(:disabled) { background: var(--color-amber-soft); }
+    .btn-light:hover:not(:disabled) { background: var(--color-sand); }
+    .btn-ghost:hover:not(:disabled) { background: rgb(255 255 255 / 0.12); }
     .btn-outline:hover:not(:disabled) { background: var(--color-forest-soft); }
-    .btn-danger:hover:not(:disabled) { background: #852a1e; }
+    .btn-danger:hover:not(:disabled) { background: color-mix(in srgb, var(--color-danger) 82%, black); }
   }
   .card { background: var(--color-paper); border: 1px solid var(--color-sand-deep); border-radius: var(--radius-card); }
   .field {
-    width: 100%; min-height: 3rem; padding: 0.625rem 0.875rem; border-radius: 0.75rem;
+    width: 100%; min-height: 3rem; padding: 0.625rem 0.875rem; border-radius: 0.5rem;
     border: 1.5px solid var(--color-sand-deep); background: #fff; color: var(--color-ink);
     font-size: 1rem; /* 16 px : évite le zoom automatique sur iPhone */
     transition: border-color 150ms ease;
   }
-  .field:focus-visible { border-color: var(--color-forest); outline-offset: 1px; border-radius: 0.75rem; }
+  .field:focus-visible { border-color: var(--color-forest); outline-offset: 1px; border-radius: 0.5rem; }
   .field[aria-invalid="true"] { border-color: var(--color-danger); }
   .label { display: block; margin-bottom: 0.375rem; font-weight: 600; font-size: 0.9375rem; }
-  .link { color: var(--color-forest); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  .section-title { font-family: var(--font-serif); color: var(--color-forest-deep); font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.875rem); line-height: 1.12; letter-spacing: -0.01em; }
-  .prose-page h2 { font-family: var(--font-serif); color: var(--color-forest-deep); font-size: 1.5rem; line-height: 1.25; margin: 2.5rem 0 0.75rem; }
+  .link { color: var(--color-forest); text-decoration: underline; text-decoration-color: var(--color-wood); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .section-title { font-family: var(--font-serif); color: var(--color-forest); font-size: clamp(1.875rem, 1.5rem + 1.5vw, 2.625rem); line-height: 1.1; letter-spacing: -0.01em; }
+  .prose-page h2 { font-family: var(--font-serif); font-weight: 700; color: var(--color-forest); font-size: 1.5rem; line-height: 1.25; margin: 2rem 0 0.5rem; }
   .prose-page p, .prose-page ul { margin: 0.75rem 0; line-height: 1.7; }
   .prose-page ul { list-style: disc; padding-left: 1.25rem; }
-  .prose-page a { color: var(--color-forest); text-decoration: underline; text-underline-offset: 3px; }
+  .prose-page a { color: var(--color-forest); text-decoration: underline 2px var(--color-wood); text-underline-offset: 4px; }
 }
 
 /* Calendrier (React DayPicker) */
 .cal { position: relative; user-select: none; }
 .cal-months { display: grid; gap: 2rem; }
-.cal-caption { display: flex; align-items: center; justify-content: center; height: 2.75rem; font-family: var(--font-serif); font-size: 1.125rem; color: var(--color-forest-deep); }
+.cal-caption { display: flex; align-items: center; justify-content: center; height: 2.75rem; font-family: var(--font-serif); font-size: 1.25rem; color: var(--color-forest); }
 .cal-caption > span::first-letter { text-transform: uppercase; }
 .cal-nav { position: absolute; inset-inline: 0; top: 0; z-index: 1; display: flex; justify-content: space-between; pointer-events: none; }
-.cal-nav button { pointer-events: auto; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; color: var(--color-forest); }
+.cal-nav button { pointer-events: auto; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; color: var(--color-forest); }
 .cal-nav button[aria-disabled="true"], .cal-nav button:disabled { opacity: 0.25; }
 .cal-grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .cal-weekday { height: 2rem; font-size: 0.8125rem; font-weight: 500; color: var(--color-muted); }
 .cal-day { padding: 1px 0; text-align: center; }
-.cal-day > button { width: 100%; height: 2.875rem; border-radius: 0.625rem; font-weight: 600; font-variant-numeric: tabular-nums; transition: background-color 120ms ease; }
+.cal-day > button { width: 100%; height: 2.875rem; border-radius: 0.5rem; font-weight: 600; font-variant-numeric: tabular-nums; transition: background-color 120ms ease; }
 @media (hover: hover) {
   .cal-day > button:hover:not(:disabled) { background: var(--color-forest-soft); }
   .cal-nav button:hover { background: var(--color-sand); }
 }
-.cal-disabled > button { color: #8b928c; font-weight: 400; }
-.cal-taken > button { text-decoration: line-through; background: repeating-linear-gradient(135deg, transparent 0 5px, rgb(150 104 63 / 0.13) 5px 7px); }
+.cal-disabled > button { color: var(--color-muted); opacity: 0.62; font-weight: 400; }
+.cal-taken > button { text-decoration: line-through; background: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--color-wood) 26%, transparent) 5px 7px); }
 .cal-middle > button { background: var(--color-forest-soft); border-radius: 0; color: var(--color-forest-deep); text-decoration: none; }
 .cal-start > button, .cal-end > button { background: var(--color-forest) !important; color: #fff; text-decoration: none; font-weight: 600; }
-.cal-start:not(.cal-end) > button { border-radius: 0.625rem 0 0 0.625rem; }
-.cal-end:not(.cal-start) > button { border-radius: 0 0.625rem 0.625rem 0; }
-.cal-start.cal-alone > button { border-radius: 0.625rem; }
+.cal-start:not(.cal-end) > button { border-radius: 0.5rem 0 0 0.5rem; }
+.cal-end:not(.cal-start) > button { border-radius: 0 0.5rem 0.5rem 0; }
+.cal-start.cal-alone > button { border-radius: 0.5rem; }
 
-/* Apparition au défilement, en CSS seul : sans prise en charge, le contenu est simplement visible. */
+/* Seules les fenêtres et le changement de photo sont animés. */
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
-  }
-  @keyframes reveal { from { opacity: 0; transform: translateY(22px); } }
-  .hero-in { animation: hero-in 700ms var(--ease-out-soft) both; }
-  @keyframes hero-in { from { opacity: 0; transform: translateY(14px); } }
+  .photo-in { animation: photo-in 260ms var(--ease-out-soft); }
+  @keyframes photo-in { from { opacity: 0; } }
   dialog[open] { animation: dialog-in 220ms var(--ease-out-soft); }
   dialog[open]::backdrop { animation: fade-in 220ms ease; }
   @keyframes dialog-in { from { opacity: 0; transform: translateY(10px) scale(0.985); } }

@@ -15,7 +15,7 @@ export function stayQuery(dates: StayDates, guests: Guests) {
   return `/reservation?${params}`;
 }
 
-/** Barre de réservation du Hero. Les dates proposées viennent du vrai calendrier. */
+/** Barre de dates sous la photo d'ouverture. Les dates proposées viennent du vrai calendrier. */
 export function QuickSearch({ calendar, maxGuests }: { calendar: PublicCalendar; maxGuests: number }) {
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -28,7 +28,7 @@ export function QuickSearch({ calendar, maxGuests }: { calendar: PublicCalendar;
   const submit = () => (complete ? startTransition(() => router.push(stayQuery(dates, guests))) : open());
 
   const dateButton = (label: string, value: string | null) => (
-    <button type="button" onClick={open} aria-haspopup="dialog" className="flex min-h-14 w-full items-center gap-3 rounded-xl px-3 text-left transition-colors hover:bg-sand">
+    <button type="button" onClick={open} aria-haspopup="dialog" className="flex min-h-14 w-full items-center gap-3 rounded-lg border border-sand-deep bg-paper px-3 text-left transition-colors hover:border-forest">
       <CalendarDays aria-hidden className="size-5 shrink-0 text-wood" />
       <span className="leading-tight">
         <span className="block text-sm text-muted">{label}</span>
@@ -38,15 +38,15 @@ export function QuickSearch({ calendar, maxGuests }: { calendar: PublicCalendar;
   );
 
   return (
-    <div className="rounded-card bg-paper p-3 text-ink shadow-soft lg:p-4">
-      <div className="grid gap-x-4 gap-y-2 lg:grid-cols-[1.1fr_1.7fr_auto] lg:items-center">
-        <div className="grid grid-cols-2 gap-1 lg:border-r lg:border-sand-deep lg:pr-3">
+    <div>
+      <div className="grid gap-x-4 gap-y-2 lg:grid-cols-[1.2fr_1.5fr_auto] lg:items-center">
+        <div className="grid grid-cols-2 gap-2">
           {dateButton("Arrivée", dates.arrival)}
           {dateButton("Départ", dates.departure)}
         </div>
-        <GuestPicker value={guests} onChange={setGuests} maxGuests={maxGuests} className="grid gap-x-8 gap-y-2 px-3 sm:grid-cols-2" />
+        <GuestPicker value={guests} onChange={setGuests} maxGuests={maxGuests} className="grid gap-x-8 gap-y-2 py-1 sm:grid-cols-2 lg:px-5" />
         <button type="button" onClick={submit} disabled={pending} className="btn btn-primary w-full max-lg:mt-1 lg:w-auto">
-          {pending ? "Vérification…" : "Vérifier les disponibilités"}
+          {pending ? "Vérification…" : "Voir les disponibilités"}
         </button>
       </div>
 
@@ -57,7 +57,7 @@ export function QuickSearch({ calendar, maxGuests }: { calendar: PublicCalendar;
         className="m-auto max-h-dvh w-full max-w-3xl overflow-y-auto rounded-none bg-paper p-5 backdrop:bg-forest-deep/60 max-sm:h-dvh max-sm:max-w-none sm:rounded-card sm:p-7"
       >
         <div className="mb-2 flex items-center justify-between">
-          <p className="font-serif text-2xl text-forest-deep">Vos dates</p>
+          <p className="font-serif text-2xl text-forest">Vos dates</p>
           <button type="button" onClick={() => dialog.current?.close()} aria-label="Fermer le calendrier" className="grid size-11 place-items-center rounded-full hover:bg-sand">
             <X aria-hidden />
           </button>

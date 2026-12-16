@@ -45,7 +45,7 @@ export default async function DashboardPage() {
           <div key={f.label} className="card flex flex-col p-4 sm:p-5">
             <dt className="text-muted">{f.label}</dt>
             <dd className="mt-1">
-              <span className="font-serif text-2xl text-forest-deep sm:text-3xl">{f.value}</span>
+              <span className="font-serif text-2xl text-forest sm:text-3xl">{f.value}</span>
               <span className="mt-1 block text-sm text-muted">{f.note}</span>
             </dd>
           </div>

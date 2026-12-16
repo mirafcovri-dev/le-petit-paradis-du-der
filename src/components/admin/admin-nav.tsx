@@ -52,7 +52,7 @@ export function AdminNav({ userName, pending }: { userName: string; pending: num
   return (
     <>
       <aside className="no-print sticky top-0 hidden h-dvh w-68 shrink-0 flex-col overflow-y-auto border-r border-sand-deep bg-paper p-4 lg:flex">
-        <p className="mb-6 px-3 pt-2 font-serif text-lg text-forest-deep">{SITE.name}</p>
+        <p className="mb-6 px-3 pt-2 font-serif text-lg text-forest">{SITE.name}</p>
         <nav aria-label="Administration">{list}</nav>
         <div className="mt-auto">{footer}</div>
       </aside>
@@ -72,7 +72,7 @@ export function AdminNav({ userName, pending }: { userName: string; pending: num
       </nav>
       <dialog ref={menu} aria-label="Menu de l'administration" onClick={(e) => e.target === e.currentTarget && menu.current?.close()} className="mx-auto mt-auto mb-0 w-full max-w-none rounded-t-3xl bg-paper p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] backdrop:bg-forest-deep/50">
         <div className="mb-3 flex items-center justify-between">
-          <p className="font-serif text-xl text-forest-deep">Menu</p>
+          <p className="font-serif text-xl text-forest">Menu</p>
           <button type="button" onClick={closeMenu} aria-label="Fermer le menu" className="grid size-11 place-items-center rounded-full hover:bg-sand"><X aria-hidden /></button>
         </div>
         {list}

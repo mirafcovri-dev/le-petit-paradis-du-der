@@ -13,7 +13,7 @@ import { getSettings } from "@/services/settings";
 export const metadata: Metadata = { title: "Logistique" };
 
 const PREPARATION = { TODO: "À préparer", IN_PROGRESS: "En préparation", READY: "Prêt" };
-const PREPARATION_STYLE = { TODO: "bg-amber-soft text-amber-ink", IN_PROGRESS: "bg-lake-soft", READY: "bg-forest-soft text-forest-deep" };
+const PREPARATION_STYLE = { TODO: "bg-amber-soft text-amber-ink", IN_PROGRESS: "bg-lake-soft", READY: "bg-forest-soft text-forest" };
 const stock = { type: "number", inputMode: "numeric", min: 0, max: 999, required: true } as const;
 
 export default async function LogisticsPage() {
@@ -22,7 +22,7 @@ export default async function LogisticsPage() {
   return (
     <>
       <PageTitle title="Logistique" />
-      <h2 className="mb-3 font-serif text-2xl text-forest-deep">Séjours à préparer</h2>
+      <h2 className="mb-3 font-serif text-2xl text-forest">Séjours à préparer</h2>
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
         {stays.length === 0 && <p className="card p-6 text-muted">Aucun séjour confirmé à préparer.</p>}
         {stays.map((b) => b.logistics && (

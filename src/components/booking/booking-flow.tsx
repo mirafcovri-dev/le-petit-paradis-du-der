@@ -19,7 +19,7 @@ interface Props {
   holdHours: number;
 }
 
-const STEPS = ["Séjour et voyageurs", "Vos coordonnées", "Récapitulatif"] as const;
+const STEPS = ["Dates et voyageurs", "Vos coordonnées", "Récapitulatif"] as const;
 const EMPTY = { firstName: "", lastName: "", email: "", phone: "", message: "", website: "" };
 type Contact = typeof EMPTY;
 
@@ -81,7 +81,7 @@ export function BookingFlow({ calendar: initialCalendar, maxGuests, cleaning, in
         setStep(0);
       }
     } catch {
-      setSubmitError("Connexion interrompue. Votre demande n'a peut-être pas été envoyée : vous pouvez réessayer sans risque de doublon.");
+      setSubmitError("Connexion interrompue. Votre demande n'a peut-être pas été envoyée : vous pouvez réessayer sans risque de doublon.");
     }
     setSending(false);
   }
@@ -101,15 +101,15 @@ export function BookingFlow({ calendar: initialCalendar, maxGuests, cleaning, in
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[1fr_22rem] lg:gap-8">
-      <form onSubmit={next} className="card p-4 shadow-soft sm:p-8">
+      <form onSubmit={next} className="card p-4 sm:p-7">
         <ol className="mb-7 grid grid-cols-3 gap-2" aria-label="Étapes de la réservation">
           {STEPS.map((label, i) => (
-            <li key={label} aria-current={i === step ? "step" : undefined} className={`border-t-4 pt-2 text-sm leading-tight ${i <= step ? "border-forest font-semibold text-forest-deep" : "border-sand-deep text-muted"}`}>
+            <li key={label} aria-current={i === step ? "step" : undefined} className={`border-t-4 pt-2 text-sm leading-tight ${i <= step ? "border-forest font-semibold text-forest" : "border-sand-deep text-muted"}`}>
               {i + 1}. {label}
             </li>
           ))}
         </ol>
-        <h2 ref={heading} tabIndex={-1} className="mb-5 font-serif text-2xl text-forest-deep outline-none">{STEPS[step]}</h2>
+        <h2 ref={heading} tabIndex={-1} className="mb-5 font-serif text-2xl text-forest outline-none">{STEPS[step]}</h2>
         {submitError && <p role="alert" className="mb-5 rounded-xl bg-danger-soft p-4 text-danger">{submitError}</p>}
 
         {step === 0 && (
@@ -130,7 +130,7 @@ export function BookingFlow({ calendar: initialCalendar, maxGuests, cleaning, in
             )}
             {error && <p role="alert" className="mt-5 rounded-xl bg-danger-soft p-4 text-danger">{error}</p>}
             {quote && (
-              <p className="mt-6 flex justify-between text-lg font-semibold text-forest-deep lg:hidden">
+              <p className="mt-6 flex justify-between text-lg font-semibold text-forest lg:hidden">
                 <span>Total, {quote.nights} nuits</span>
                 <span className="tabular-nums">{formatCents(quote.totalCents)}</span>
               </p>
@@ -148,11 +148,11 @@ export function BookingFlow({ calendar: initialCalendar, maxGuests, cleaning, in
               <div><label htmlFor="booking-phone" className="label">Téléphone</label><input {...field("phone")} type="tel" required minLength={8} maxLength={30} pattern="\+?[0-9 .\(\)\-]+" title="Chiffres, espaces et signe + uniquement" autoComplete="tel" className="field" /></div>
             </div>
             <div className="mt-5">
-              <label htmlFor="booking-message" className="label">Une demande particulière ? <span className="font-normal text-muted">(facultatif)</span></label>
+              <label htmlFor="booking-message" className="label">Quelque chose à nous préciser ? <span className="font-normal text-muted">(facultatif)</span></label>
               <textarea {...field("message")} maxLength={1000} rows={4} className="field" />
             </div>
             <div aria-hidden className="absolute -left-[9999px]"><label>Ne pas remplir<input {...field("website")} tabIndex={-1} autoComplete="off" /></label></div>
-            <p className="mt-4 text-sm text-muted">Ces informations servent uniquement à traiter votre demande. <Link href="/confidentialite" target="_blank" className="link">En savoir plus</Link></p>
+            <p className="mt-4 text-sm text-muted">Nous utilisons ces informations seulement pour traiter votre demande. <Link href="/confidentialite" target="_blank" className="link">En savoir plus</Link></p>
             {footer("Voir le récapitulatif")}
           </>
         )}
@@ -174,7 +174,7 @@ export function BookingFlow({ calendar: initialCalendar, maxGuests, cleaning, in
             {contact.message && <p className="mt-5 rounded-xl bg-sand p-4 break-words whitespace-pre-wrap">{contact.message}</p>}
             <div className="mt-6 border-t border-sand-deep pt-6 lg:hidden">{quote && <PriceSummary quote={quote} demo={quote.demoPricing} />}</div>
             <p className="mt-6 rounded-xl bg-lake-soft p-4">
-              Vous envoyez une <strong>demande</strong>, pas encore une réservation ferme. Les dates vous sont gardées {holdHours} heures, le temps que les propriétaires vous répondent. Aucun paiement n&apos;est demandé maintenant.
+              Vous envoyez une <strong>demande</strong>, pas encore une réservation ferme. Les dates vous sont gardées {holdHours} heures, le temps que nous vous répondions. Il n&apos;y a rien à payer maintenant.
             </p>
             <label className="mt-5 flex items-start gap-3">
               <input type="checkbox" required checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-forest" />
@@ -185,9 +185,9 @@ export function BookingFlow({ calendar: initialCalendar, maxGuests, cleaning, in
         )}
       </form>
 
-      <aside aria-label="Prix du séjour" aria-live="polite" className={`card p-5 sm:p-7 lg:sticky lg:top-28 ${step === 2 ? "max-lg:hidden" : ""}`}>
-        <h2 className="mb-4 font-serif text-xl text-forest-deep">Prix du séjour</h2>
-        {quote ? <PriceSummary quote={quote} demo={quote.demoPricing} /> : <p className="text-muted">{loading ? "Calcul du prix…" : "Le détail apparaît ici dès que vos dates sont choisies."}</p>}
+      <aside aria-label="Prix du séjour" aria-live="polite" className={`card p-5 sm:p-7 lg:sticky lg:top-24 ${step === 2 ? "max-lg:hidden" : ""}`}>
+        <h2 className="mb-4 font-serif text-xl text-forest">Prix du séjour</h2>
+        {quote ? <PriceSummary quote={quote} demo={quote.demoPricing} /> : <p className="text-muted">{loading ? "Calcul du prix…" : "Choisissez vos dates : le détail s'affichera ici."}</p>}
       </aside>
     </div>
   );

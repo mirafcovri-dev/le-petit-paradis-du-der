@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 export function LegalPage({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <article className="prose-page mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:py-16">
-      <h1 className="section-title mb-6">{title}</h1>
+    <article className="prose-page mx-auto max-w-3xl px-4 py-9 sm:px-6 lg:py-12">
+      <h1 className="section-title mb-4">{title}</h1>
       {children}
     </article>
   );

@@ -14,7 +14,7 @@ interface StepperProps {
 
 function Stepper({ label, hint, value, min, max, onChange }: StepperProps) {
   const id = useId();
-  const button = "grid size-11 place-items-center rounded-full border-[1.5px] border-sand-deep text-forest transition-colors enabled:hover:bg-forest-soft disabled:opacity-35";
+  const button = "grid size-11 place-items-center rounded-lg bg-paper border-[1.5px] border-sand-deep text-forest transition-colors enabled:hover:bg-forest-soft disabled:opacity-35";
   return (
     <div role="group" aria-labelledby={id} className="flex items-center justify-between gap-3">
       <p id={id} className="leading-tight font-semibold">

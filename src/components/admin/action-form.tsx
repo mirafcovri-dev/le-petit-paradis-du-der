@@ -44,7 +44,7 @@ export function ActionForm({ action, submit, children, hidden = {}, variant = "p
       {Object.entries(hidden).map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />)}
       {children}
       <button type="submit" disabled={pending} className={`${button} ${children ? "mt-5 max-sm:w-full" : ""}`}>{pending ? "Un instant…" : submit}</button>
-      <p role="status" className={state ? `mt-3 rounded-xl px-4 py-3 ${state.ok ? "bg-forest-soft text-forest-deep" : "bg-danger-soft text-danger"}` : "sr-only"}>{state?.message}</p>
+      <p role="status" className={state ? `mt-3 rounded-xl px-4 py-3 ${state.ok ? "bg-forest-soft text-forest" : "bg-danger-soft text-danger"}` : "sr-only"}>{state?.message}</p>
       {confirm && (
         <dialog ref={dialog} aria-labelledby={titleId} className="m-auto w-[min(92vw,28rem)] rounded-card bg-paper p-6 backdrop:bg-forest-deep/50">
           <p id={titleId} className="text-lg leading-relaxed">{confirm}</p>

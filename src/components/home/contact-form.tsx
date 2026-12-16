@@ -5,7 +5,7 @@ import { sendContactMessage } from "@/app/(public)/actions";
 
 export function ContactForm() {
   const [state, action, pending] = useActionState(sendContactMessage, null);
-  if (state?.ok) return <p role="status" className="rounded-card bg-forest-soft p-6 text-lg text-forest-deep">{state.message}</p>;
+  if (state?.ok) return <p role="status" className="rounded-card bg-forest-soft p-5 text-lg text-forest">{state.message}</p>;
   return (
     <form action={action} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
@@ -27,7 +27,7 @@ export function ContactForm() {
       </div>
       {state && !state.ok && <p role="alert" className="text-danger">{state.message}</p>}
       <button disabled={pending} className="btn btn-primary">{pending ? "Envoi…" : "Envoyer le message"}</button>
-      <p className="text-sm text-muted">Vos coordonnées servent uniquement à vous répondre et sont effacées après un an.</p>
+      <p className="text-sm text-muted">Nous utilisons vos coordonnées seulement pour vous répondre. Elles sont effacées après un an.</p>
     </form>
   );
 }

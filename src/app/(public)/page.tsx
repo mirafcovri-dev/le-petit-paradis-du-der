@@ -1,188 +1,173 @@
-import { Check, MapPin } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { AvailabilityPlanner } from "@/components/booking/availability-planner";
 import { QuickSearch } from "@/components/booking/quick-search";
-import { Gallery } from "@/components/gallery/gallery";
+import { PhotoFigure, PhotoViewer } from "@/components/gallery/photo-viewer";
 import { ContactForm } from "@/components/home/contact-form";
-import { LocationMap } from "@/components/home/location-map";
+import { PracticalInfo } from "@/components/home/practical-info";
 import { StructuredData } from "@/components/home/structured-data";
 import { SmartImage } from "@/components/ui/smart-image";
 import { GALLERY, ILLUSTRATION, PHOTOS } from "@/config/photos";
-import { SITE } from "@/config/site";
-import { AMENITIES, ROOMS } from "@/content/home";
-import { LAKE_TOPICS } from "@/content/lake";
+import { LAKE_IDEAS } from "@/content/home";
 import { getPublicCalendar } from "@/services/availability";
 import { getSettings } from "@/services/settings";
 
 export const metadata = { alternates: { canonical: "/" } };
-
-const BADGES = ["Réservation directe, sans commission", "3 chambres, jusqu'à 6 personnes", "Climatisation réversible", "Grande terrasse en bois"];
 
 export default async function HomePage() {
   const [calendar, settings] = await Promise.all([getPublicCalendar(), getSettings()]);
   const { contactEmail, contactPhone, maxGuests } = settings;
 
   return (
-    <>
+    <PhotoViewer photos={GALLERY}>
       <StructuredData />
 
-      {/* Hero */}
-      <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-forest-deep text-white">
-        <SmartImage photo={PHOTOS.exterieur} fill priority quality={60} sizes="(max-aspect-ratio: 1/1) 70vh, 100vw" className="-z-20 object-[62%_72%] lg:object-[50%_74%]" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(16_38_30/0.62)_0%,rgb(16_38_30/0.5)_45%,rgb(16_38_30/0.12)_72%,rgb(16_38_30/0.55)_100%)] lg:bg-[linear-gradient(100deg,rgb(16_38_30/0.86)_0%,rgb(16_38_30/0.6)_38%,rgb(16_38_30/0.08)_66%),linear-gradient(to_bottom,rgb(16_38_30/0.5)_0%,transparent_22%)]" />
-        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-20 pb-4 sm:px-6 lg:pt-32 lg:pb-8">
-          <div className="hero-in max-w-2xl lg:my-auto">
-            <p className="flex items-center gap-2 font-medium max-sm:text-[0.9375rem]">
-              <MapPin aria-hidden className="size-4 shrink-0" />
-              Presqu&apos;île de Larzicourt, PRL de la Forêt
-            </p>
-            <h1 className="mt-3 font-serif text-[clamp(2.375rem,1.5rem+4.2vw,4.75rem)] leading-[1.04] tracking-tight">{SITE.name}</h1>
-            <p className="mt-4 font-serif text-xl leading-snug sm:text-2xl">Votre parenthèse de nature au Lac du Der</p>
-            <p className="mt-3 max-w-xl text-lg leading-relaxed text-white/95 max-sm:hidden">
-              Un mobil-home chaleureux, niché au cœur de la forêt, pour profiter pleinement de vos vacances à six.
-            </p>
-            <ul className="mt-5 grid gap-x-6 gap-y-1.5 sm:mt-6 sm:grid-cols-2 sm:gap-y-2">
-              {BADGES.map((badge) => (
-                <li key={badge} className="flex items-center gap-2.5 font-medium">
-                  <Check aria-hidden className="size-5 shrink-0 text-[#f0c274]" />
-                  {badge}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="hero-in mt-auto pt-32 sm:pt-40 [animation-delay:120ms] lg:pt-10">
-            <QuickSearch calendar={calendar} maxGuests={maxGuests} />
-          </div>
+      {/* Ouverture : la photo d'un côté, la présentation de l'autre, puis les dates. */}
+      <section className="bg-forest text-white lg:grid lg:min-h-[min(37rem,calc(100svh-11rem))] lg:grid-cols-[max(41.6667%,50%-7.3333rem)_minmax(0,1fr)]">
+        <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:order-2 lg:aspect-auto">
+          <SmartImage photo={PHOTOS.exterieur} fill priority quality={60} sizes="(min-width: 1024px) 58vw, 100vw" className="object-[60%_78%]" />
         </div>
-      </section>
-
-      {/* Le mobil-home */}
-      <section id="mobil-home" className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:pt-28">
-        <div className="reveal max-w-3xl">
-          <h2 className="section-title">Un mobil-home pour six, au calme sous les arbres</h2>
-          <p className="mt-5 text-lg leading-relaxed">
-            Trois chambres, une pièce de vie lumineuse et une grande terrasse : tout est là pour passer de vraies vacances ensemble, au bord du Lac du Der. La forêt commence au pied de la terrasse.
+        <div className="flex flex-col justify-center px-[clamp(1rem,0.25rem+3vw,3rem)] py-8 sm:py-10 lg:ml-auto lg:w-full lg:max-w-[36.6667rem] lg:pr-12">
+          <h1 className="font-serif text-[clamp(2.25rem,1.55rem+2.6vw,3.625rem)] leading-[1.04] tracking-[-0.015em]">Notre <span className="whitespace-nowrap">mobil-home</span> à louer au Lac du Der, à Larzicourt</h1>
+          <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-white/90">
+            Nous vous proposons notre mobil-home pour quelques jours au calme, au milieu des arbres et à proximité du lac. Il a trois chambres et six personnes peuvent y dormir.
           </p>
-        </div>
-        <div className="mt-14 space-y-16 lg:mt-20 lg:space-y-28">
-          {ROOMS.map((room, i) => {
-            const [main, second] = room.photos;
-            const portrait = main.height > main.width;
-            return (
-              <article key={room.title} className="grid items-center gap-7 lg:grid-cols-12 lg:gap-14">
-                <div className={`reveal lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}>
-                  <div className={`grid gap-3 ${second ? (portrait ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-[1.75fr_1fr]") : ""} ${portrait && !second ? "mx-auto max-w-md" : ""}`}>
-                    {room.photos.map((photo, n) => (
-                      <div key={photo.name} className={`relative overflow-hidden rounded-card bg-sand ${portrait ? "aspect-[3/4]" : second && n === 1 ? "max-sm:aspect-[16/9] sm:h-full" : "aspect-[4/3]"}`}>
-                        <SmartImage photo={photo} fill sizes={second ? "(min-width: 1024px) 34vw, (min-width: 640px) 60vw, 100vw" : "(min-width: 1024px) 55vw, 100vw"} />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="lg:col-span-5">
-                  <h3 className="font-serif text-2xl text-forest-deep lg:text-3xl">{room.title}</h3>
-                  <p className="mt-4 text-lg leading-relaxed">{room.text}</p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {room.facts.map((fact) => (
-                      <li key={fact} className="rounded-full bg-sand px-3.5 py-1.5 text-[0.9375rem] font-medium">{fact}</li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            );
-          })}
+          <Link href="/galerie" className="btn btn-light mt-7 self-start">Voir les photos</Link>
         </div>
       </section>
+      <div className="border-t-4 border-b border-t-wood border-b-sand-deep bg-sand">
+        <div className="wrap py-3 lg:py-4"><QuickSearch calendar={calendar} maxGuests={maxGuests} /></div>
+      </div>
 
-      {/* Galerie */}
-      <section id="galerie" className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:pt-32">
-        <h2 className="section-title">La visite en images</h2>
-        <p className="mt-3 text-lg text-muted">Des photos du logement, prises sur place.</p>
-        <div className="mt-8">
-          <Gallery photos={GALLERY} layout="mosaic" />
-        </div>
-      </section>
-
-      {/* Équipements */}
-      <section id="equipements" className="mt-20 bg-sand py-20 lg:mt-32 lg:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <h2 className="section-title max-w-2xl">Tout est prévu, il ne manque que vos valises</h2>
-          <div className="mt-10 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {AMENITIES.map((group) => (
-              <div key={group.title}>
-                <h3 className="border-b-2 border-wood/40 pb-3 font-serif text-xl text-forest-deep">{group.title}</h3>
-                <ul className="mt-2">
-                  {group.items.map(({ icon: Icon, label }) => (
-                    <li key={label} className="flex items-center gap-3 py-2">
-                      <Icon aria-hidden strokeWidth={1.6} className="size-6 shrink-0 text-wood" />
-                      {label}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+      {/* Présentation et salon */}
+      <section id="mobil-home" className="wrap band">
+        <div className="grid gap-x-14 gap-y-8 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 className="section-title">Le mobil-home</h2>
+            <div className="reading mt-4">
+              <p>C&apos;est un mobil-home IRM, installé au PRL de la Forêt, sur la presqu&apos;île de Larzicourt. La cuisine est ouverte sur le salon. Il y a une chambre avec un grand lit, deux chambres avec deux lits simples, et une terrasse en bois à l&apos;extérieur.</p>
+              <p>Les six couchages sont de vrais lits : personne ne dort sur le canapé.</p>
+            </div>
+            <PhotoFigure photo={PHOTOS.television} sizes="(min-width: 1024px) 38vw, 100vw" className="mt-8 max-lg:hidden" />
+          </div>
+          <div className="lg:col-span-7">
+            <PhotoFigure photo={PHOTOS.salon} sizes="(min-width: 1408px) 800px, (min-width: 1024px) 58vw, 100vw" />
+            <h3 className="mt-6 font-serif text-2xl text-forest">Le salon</h3>
+            <div className="reading mt-2">
+              <p>On tient à plusieurs sur le canapé d&apos;angle, face à la télévision. La climatisation est réversible : elle rafraîchit la pièce en été et la réchauffe quand il fait plus frais. Il y a aussi un chauffage électrique.</p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Lac du Der */}
-      <section id="lac-du-der" className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:pt-28">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <h2 className="section-title">Le Lac du Der, de la plage aux grues cendrées</h2>
-            <p className="mt-5 text-lg leading-relaxed">
-              À cheval sur la Marne et la Haute-Marne, le Lac du Der est l&apos;un des plus grands lacs artificiels d&apos;Europe. On s&apos;y baigne en été, on en fait le tour à vélo, et l&apos;on vient de loin, dès l&apos;automne, pour y voir passer les grues.
-            </p>
-            <Link href="/lac-du-der" className="btn btn-outline mt-7">Préparer vos visites</Link>
+      {/* Cuisine : la photo va jusqu'au bord de l'écran. */}
+      <section className="bg-sand lg:grid lg:grid-cols-2 lg:items-center">
+        <PhotoFigure photo={PHOTOS.cuisine} sizes="(min-width: 1024px) 50vw, 100vw" className="[&_button]:rounded-none" captionClassName="hidden" />
+        <div className="px-[clamp(1rem,0.25rem+3vw,3rem)] pt-6 pb-11 lg:max-w-[44rem] lg:py-12 lg:pl-16">
+          <h2 className="section-title">La cuisine</h2>
+          <div className="reading mt-4">
+            <p>La cuisine dispose de tout le nécessaire pour préparer vos repas : four, plaques de cuisson, lave-vaisselle et réfrigérateur-congélateur. La vaisselle est sur place, avec une cafetière et une bouilloire pour le matin.</p>
+            <p>Le plan de travail donne sur le salon. Celui qui cuisine reste avec les autres.</p>
           </div>
-          <figure className="reveal">
-            <SmartImage photo={ILLUSTRATION} sizes="(min-width: 1024px) 50vw, 100vw" className="h-auto w-full rounded-card" />
-            <figcaption className="mt-2 text-sm text-muted">Illustration : ce dessin n&apos;est pas une photo du logement ni de sa vue.</figcaption>
-          </figure>
         </div>
-        <ul className="mt-14 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {LAKE_TOPICS.slice(0, 6).map(({ icon: Icon, title, short }) => (
-            <li key={title} className="flex gap-4">
-              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-lake-soft text-[#2f5a6d]"><Icon aria-hidden strokeWidth={1.7} /></span>
-              <div>
-                <h3 className="font-serif text-lg text-forest-deep">{title}</h3>
-                <p className="mt-1 leading-relaxed text-muted">{short}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-16">
-          <h3 className="font-serif text-2xl text-forest-deep">Où se trouve le mobil-home ?</h3>
-          <p className="mt-2 max-w-3xl text-lg">
-            Au PRL de la Forêt, sur la presqu&apos;île de Larzicourt ({SITE.postalCode}), dans la Marne. L&apos;adresse exacte et l&apos;itinéraire sont transmis avec la confirmation du séjour.
-          </p>
-          <div className="mt-6"><LocationMap /></div>
+      </section>
+
+      {/* Chambres */}
+      <section className="wrap band">
+        <div className="grid items-end gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-8">
+          <PhotoFigure photo={PHOTOS.parentale} sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw" className="sm:row-span-2 lg:col-span-5" />
+          <div className="max-sm:order-first sm:self-start lg:col-span-7">
+            <h2 className="section-title">Les trois chambres</h2>
+            <div className="reading mt-4">
+              <p>La chambre parentale a un grand lit double, une applique de chaque côté et des rangements.</p>
+              <p>Les deux autres chambres ont chacune deux lits simples, une liseuse par lit et un placard en hauteur. Elles conviennent aussi bien à des enfants qu&apos;à des amis.</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:col-span-7 lg:gap-8">
+            <PhotoFigure photo={PHOTOS.jumelle1} sizes="(min-width: 1024px) 28vw, (min-width: 640px) 25vw, 50vw" />
+            <PhotoFigure photo={PHOTOS.jumelle2} sizes="(min-width: 1024px) 28vw, (min-width: 640px) 25vw, 50vw" />
+          </div>
+        </div>
+      </section>
+
+      {/* Terrasse */}
+      <section className="bg-forest text-white">
+        <div className="wrap band grid items-center gap-x-14 gap-y-7 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 className="section-title text-white!">La terrasse</h2>
+            <div className="reading mt-4 text-white/90">
+              <p>Elle est en bois, surélevée, avec des arbres tout autour. Vous y trouverez un salon d&apos;extérieur et un parasol. Dès qu&apos;il fait beau, on peut y prendre tous les repas.</p>
+            </div>
+            <Link href="/galerie" className="btn btn-ghost mt-6">Voir toutes les photos</Link>
+          </div>
+          <PhotoFigure photo={PHOTOS.terrasse} sizes="(min-width: 1408px) 650px, (min-width: 1024px) 48vw, 100vw" className="lg:col-span-6 lg:col-start-7" captionClassName="text-white/80!" />
         </div>
       </section>
 
       {/* Disponibilités */}
-      <section id="disponibilites" className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:pt-32">
-        <h2 className="section-title max-w-3xl">Réservez directement auprès des propriétaires</h2>
-        <p className="mt-4 mb-9 max-w-2xl text-lg">Un échange simple, transparent et sans commission de plateforme. Le prix affiché est détaillé, sans frais caché.</p>
-        <AvailabilityPlanner calendar={calendar} maxGuests={maxGuests} />
+      <section id="disponibilites" className="bg-sand">
+        <div className="wrap band">
+          <div className="mb-7 grid gap-x-14 gap-y-3 lg:grid-cols-12">
+            <h2 className="section-title lg:col-span-5">Les dates et les prix</h2>
+            <p className="reading lg:col-span-7">Choisissez vos dates pour voir le prix du séjour. Vous nous envoyez votre demande, et nous vous répondons nous-mêmes. Il n&apos;y a rien à payer à ce moment-là, ni de commission de plateforme.</p>
+          </div>
+          <AvailabilityPlanner calendar={calendar} maxGuests={maxGuests} />
+        </div>
+      </section>
+
+      {/* Lac du Der */}
+      <section id="lac-du-der" className="bg-lake text-white">
+        <div className="wrap band grid gap-x-14 gap-y-9 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 className="section-title text-white!">Autour du Lac du Der</h2>
+            <p className="reading mt-4 text-white/90">Le lac s&apos;étend entre la Marne et la Haute-Marne. L&apos;été, on y vient surtout pour les plages. Le reste de l&apos;année, c&apos;est plus calme, et l&apos;on profite du vélo, de la forêt et des oiseaux.</p>
+            <dl className="mt-7 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+              {LAKE_IDEAS.map(({ title, text }) => (
+                <div key={title}>
+                  <dt className="font-serif text-xl">{title}</dt>
+                  <dd className="mt-1 leading-relaxed text-white/90">{text}</dd>
+                </div>
+              ))}
+            </dl>
+            <Link href="/lac-du-der" className="btn btn-ghost mt-8">Nos idées de sorties</Link>
+          </div>
+          <figure className="self-center lg:col-span-5">
+            <SmartImage photo={ILLUSTRATION} sizes="(min-width: 1024px) 40vw, 100vw" className="h-auto w-full rounded-photo" />
+            <figcaption className="caption text-white/80!">Un dessin, et non une photo du logement ou de sa vue.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <PracticalInfo settings={settings} />
+
+      {/* À propos */}
+      <section id="a-propos" className="bg-sand">
+        <div className="wrap band grid items-center gap-x-14 gap-y-7 lg:grid-cols-12">
+          <PhotoFigure photo={PHOTOS.canape} sizes="(min-width: 1024px) 45vw, 100vw" className="max-lg:order-2 lg:col-span-6" />
+          <div className="lg:col-span-6">
+            <h2 className="section-title">À propos</h2>
+            <div className="reading mt-4">
+              <p>Nous proposons notre mobil-home à la location pour que d&apos;autres puissent profiter du Lac du Der, de la nature et des activités autour. L&apos;endroit est arboré et convient bien pour passer quelques jours au calme, en famille ou entre amis.</p>
+              <p>Vous avez directement affaire à nous, du premier message jusqu&apos;à votre départ. Si vous avez une question avant le séjour, écrivez-nous : nous ferons notre possible pour vous répondre rapidement.</p>
+            </div>
+            <Link href="#contact" className="btn btn-primary mt-6">Nous écrire</Link>
+          </div>
+        </div>
       </section>
 
       {/* Contact */}
-      <section id="contact" className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.3fr] lg:gap-20 lg:py-32">
-        <div>
-          <h2 className="section-title">Une question avant de réserver ?</h2>
-          <p className="mt-4 text-lg leading-relaxed">Écrivez aux propriétaires : ce sont eux qui vous répondent, et ils connaissent bien les lieux.</p>
+      <section id="contact" className="wrap band grid gap-x-14 gap-y-7 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <h2 className="section-title">Nous contacter</h2>
+          <p className="reading mt-4">Le logement, les dates, la région : posez-nous votre question, même si vous n&apos;avez pas encore décidé de venir.</p>
           {(contactPhone || contactEmail) && (
-            <p className="mt-6 flex flex-col items-start gap-2 text-lg font-medium">
-              {contactPhone && <a className="link" href={`tel:${contactPhone.replace(/[^\d+]/g, "")}`}>{contactPhone}</a>}
-              {contactEmail && <a className="link break-all" href={`mailto:${contactEmail}`}>{contactEmail}</a>}
+            <p className="mt-5 flex flex-col items-start gap-1 text-lg font-medium">
+              {contactPhone && <a className="link py-1" href={`tel:${contactPhone.replace(/[^\d+]/g, "")}`}>{contactPhone}</a>}
+              {contactEmail && <a className="link py-1 break-all" href={`mailto:${contactEmail}`}>{contactEmail}</a>}
             </p>
           )}
-          <Image src="/icon.svg" alt="" width={56} height={56} unoptimized className="mt-8 max-lg:hidden" />
         </div>
-        <div className="card relative overflow-hidden p-5 shadow-soft sm:p-8"><ContactForm /></div>
+        <div className="relative overflow-hidden lg:col-span-7"><ContactForm /></div>
       </section>
-    </>
+    </PhotoViewer>
   );
 }

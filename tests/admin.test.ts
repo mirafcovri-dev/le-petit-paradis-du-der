@@ -68,6 +68,15 @@ describe("parcours propriétaire", () => {
     expect(await prisma.seasonalRate.count()).toBe(1);
   });
 
+  it("ne publie les horaires qu'après leur enregistrement, et garde les infos pratiques facultatives", async () => {
+    const read = () => prisma.propertySettings.findUniqueOrThrow({ where: { id: "default" } });
+    expect((await read()).stayTimesConfirmed).toBe(false);
+    const rules = { checkInTime: "15:00", checkOutTime: "11:00", maxGuests: "6", holdHours: "48", bookingHorizonMonths: "18", retentionMonths: "36" };
+    expect(await settings.saveStayRules(null, form(rules))).toMatchObject({ ok: true });
+    expect(await settings.savePracticalInfo(null, form({ nearbyShops: "Une boulangerie", parkingInfo: "" }))).toMatchObject({ ok: true });
+    expect(await read()).toMatchObject({ stayTimesConfirmed: true, checkInTime: "15:00", nearbyShops: "Une boulangerie", parkingInfo: null });
+  });
+
   it("chiffre les codes d'accès au logement", async () => {
     await settings.saveWelcome(null, form({ wifiName: "Wifi", wifiPassword: "motdepasse-wifi", keyBoxCode: "4821", welcomeVisibleDaysBefore: "3", welcomeAddress: "", welcomeArrival: "", welcomeRules: "", welcomeDeparture: "", welcomeContacts: "" }));
     const saved = await prisma.propertySettings.findUniqueOrThrow({ where: { id: "default" } });

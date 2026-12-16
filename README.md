@@ -24,8 +24,9 @@ Site de location et moteur de réservation directe pour un mobil-home situé au 
 12. [Passer à PostgreSQL ou Supabase](#passer-à-postgresql-ou-supabase)
 13. [Sécurité](#sécurité)
 14. [Données personnelles (RGPD)](#données-personnelles-rgpd)
-15. [Photos](#photos)
-16. [Organisation du code](#organisation-du-code)
+15. [Textes et apparence](#textes-et-apparence)
+16. [Photos](#photos)
+17. [Organisation du code](#organisation-du-code)
 
 ## Technologies
 
@@ -60,7 +61,7 @@ Le site s'ouvre sur <http://localhost:3000>, l'administration sur <http://localh
 
 1. **Paramètres** : supprimer les données de démonstration.
 2. **Tarifs** : saisir les vrais prix, le ménage, la taxe de séjour et l'acompte, puis choisir « Ce sont mes vrais tarifs ».
-3. **Paramètres** : coordonnées, horaires d'arrivée et de départ, informations légales, conditions d'annulation, fiche d'accueil.
+3. **Paramètres** : coordonnées, horaires d'arrivée et de départ, infos pratiques (commerces, stationnement), informations légales, conditions d'annulation, fiche d'accueil. Le site n'affiche les horaires qu'une fois les « Règles du séjour » enregistrées, et le stationnement que s'il est renseigné.
 4. **Synchronisation Airbnb** : coller l'adresse du calendrier Airbnb, puis copier l'adresse d'export dans Airbnb.
 
 Vérifiez aussi auprès de la mairie et du PRL les règles qui s'appliquent à la location (déclaration, enregistrement, taxe de séjour, règlement du parc). Les pages légales fournies sont une base de travail, pas un avis juridique.
@@ -217,6 +218,11 @@ Les propriétaires sont responsables du traitement.
 - prévenir la CNIL sous 72 heures en cas de fuite présentant un risque pour les personnes.
 
 Le site ne dépose aucun cookie publicitaire ou statistique. La carte OpenStreetMap ne se charge qu'après un clic. Voir les [ressources de la CNIL](https://www.cnil.fr/fr/rgpd-par-ou-commencer).
+
+## Textes et apparence
+
+- Les textes de l'accueil sont dans `src/app/(public)/page.tsx`, `src/components/home/practical-info.tsx` et `src/content/home.ts`. Ceux de la page du lac sont dans `src/content/lake.ts`.
+- Les couleurs et les polices se règlent à un seul endroit : le bloc `@theme` de `src/app/globals.css`.
 
 ## Photos
 

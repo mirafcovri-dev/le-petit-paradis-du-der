@@ -3,7 +3,7 @@ import type { Quote } from "@/lib/pricing/quote";
 
 function Row({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
   return (
-    <div className={`flex items-baseline justify-between gap-4 ${strong ? "text-lg font-semibold text-forest-deep" : ""}`}>
+    <div className={`flex items-baseline justify-between gap-4 ${strong ? "text-lg font-semibold text-forest" : ""}`}>
       <dt>{label}</dt>
       <dd className="text-right whitespace-nowrap tabular-nums">{value}</dd>
     </div>
